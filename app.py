@@ -228,6 +228,40 @@ st.markdown("""
 [data-testid="stSidebar"] [data-testid="stToggle"] label {
   font-weight: 650;
 }
+/* Workspace navigation tiles: selecting an item navigates immediately. */
+[data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] {gap:.35rem;}
+[data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] label {
+  display:flex;align-items:center;width:100%;padding:.62rem .78rem;margin:.12rem 0;
+  border:1px solid transparent;border-radius:11px;background:rgba(120,120,140,.07);
+  transition:background .15s ease,border-color .15s ease;
+}
+[data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] label:hover {
+  background:rgba(138,5,255,.16);border-color:rgba(138,5,255,.35);
+}
+[data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] label:has(input:checked) {
+  background:linear-gradient(100deg,rgba(138,5,255,.27),rgba(101,0,204,.13));
+  border-color:#9B4DFF;font-weight:750;
+}
+/* Sidebar open/close controls stay visible in light and dark themes. */
+[data-testid="stSidebarCollapseButton"] button,
+[data-testid="stSidebarExpandButton"] button,
+[data-testid="stHeader"] button {
+  color:#A855F7 !important;background:rgba(138,5,255,.13) !important;
+  border:1px solid rgba(168,85,247,.48) !important;border-radius:10px !important;
+}
+[data-testid="stSidebarCollapseButton"] button:hover,
+[data-testid="stSidebarExpandButton"] button:hover,
+[data-testid="stHeader"] button:hover {
+  color:#FFFFFF !important;background:#7E22CE !important;border-color:#A855F7 !important;
+}
+/* Primary and form buttons use high-contrast purple in dark mode too. */
+.stApp button[kind="primary"],.stApp [data-testid="stFormSubmitButton"] button {
+  color:#FFFFFF !important;background:linear-gradient(100deg,#8A05FF,#6500CC) !important;
+  border:1px solid #A855F7 !important;
+}
+.stApp button[kind="primary"]:hover,.stApp [data-testid="stFormSubmitButton"] button:hover {
+  color:#FFFFFF !important;background:#7E22CE !important;
+}
 </style>
 """, unsafe_allow_html=True)
 st.sidebar.toggle(
