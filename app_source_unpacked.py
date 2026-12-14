@@ -174,6 +174,11 @@ html, body, [class*="css"] {font-family:'DM Sans','Manrope',sans-serif;}
   .spotlight-title {font-size:14px;}
   .spotlight-badge {white-space:normal;}
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero:before {animation:none !important;}
+  .metric-card,.panel {transition:none !important;}
+}
 div[data-testid="stDataFrame"] {border:1px solid #E5EBF3; border-radius:12px; overflow:hidden;}
 .stButton>button {background:linear-gradient(100deg,#2864DC,#27A9B9); color:white; border:0; border-radius:10px;
   padding:10px 20px; font-weight:700; transition:all .2s ease;}
