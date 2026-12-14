@@ -172,7 +172,151 @@ if _old_page not in _source:
 _source = _source.replace(_old_page, _new_page, 1)
 
 _css_anchor = '</style>\n""", unsafe_allow_html=True)\n\nFEATURES = ['
-_theme_css = r'''</style>
+_theme_css = r'''/* CaliHome premium UI layer */
+:root {
+  --calihome-purple: #8A05FF;
+  --calihome-purple-deep: #6500CC;
+  --calihome-ink: #15141A;
+  --calihome-muted: #777580;
+  --calihome-border: #E9E7ED;
+  --calihome-surface: #FFFFFF;
+  --calihome-soft: #F8F8FA;
+}
+html, body, [class*="css"] {
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+.stApp, [data-testid="stAppViewContainer"] {
+  background: #FFFFFF;
+  color: var(--calihome-ink);
+}
+.block-container {
+  max-width: 1440px;
+  padding-top: 2.2rem;
+  padding-bottom: 3.5rem;
+}
+h1, h2, h3, h4 {
+  color: var(--calihome-ink);
+  letter-spacing: -0.035em;
+}
+h1 { font-weight: 750; line-height: 1.12; }
+h2, h3 { font-weight: 680; line-height: 1.2; }
+p, li, [data-testid="stCaptionContainer"] {
+  line-height: 1.62;
+}
+[data-testid="stCaptionContainer"] { color: var(--calihome-muted); }
+[data-testid="stSidebar"] {
+  background: #FBFAFD;
+  border-right: 1px solid var(--calihome-border);
+}
+[data-testid="stSidebar"] > div:first-child { padding-top: 1.35rem; }
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] h2 {
+  letter-spacing: -0.045em;
+  font-weight: 780;
+}
+[data-testid="stRadio"] label,
+[data-testid="stCheckbox"] label,
+[data-testid="stToggle"] label {
+  font-size: .93rem;
+}
+.stButton > button, [data-testid="stFormSubmitButton"] > button,
+[data-testid="stDownloadButton"] > button {
+  min-height: 2.55rem;
+  padding: .55rem 1rem;
+  border-radius: 9px;
+  font-weight: 650;
+  border: 1px solid #DED9E6;
+  transition: background-color .16s ease, border-color .16s ease, color .16s ease, box-shadow .16s ease;
+}
+.stButton > button[kind="primary"],
+[data-testid="stFormSubmitButton"] > button[kind="primary"] {
+  background: var(--calihome-purple);
+  color: #FFFFFF;
+  border-color: var(--calihome-purple);
+}
+.stButton > button:hover, [data-testid="stDownloadButton"] > button:hover {
+  border-color: var(--calihome-purple);
+  color: var(--calihome-purple-deep);
+}
+.stButton > button[kind="primary"]:hover,
+[data-testid="stFormSubmitButton"] > button[kind="primary"]:hover {
+  background: var(--calihome-purple-deep);
+  color: #FFFFFF;
+  border-color: var(--calihome-purple-deep);
+  box-shadow: 0 3px 12px rgba(138,5,255,.16);
+}
+div[data-baseweb="input"] > div,
+div[data-baseweb="select"] > div,
+div[data-baseweb="textarea"] > div,
+[data-testid="stNumberInput"] input,
+[data-testid="stTextInput"] input,
+[data-testid="stDateInput"] input {
+  min-height: 2.65rem;
+  background: #FFFFFF;
+  border: 1px solid #DDD9E3;
+  border-radius: 8px;
+  color: var(--calihome-ink);
+  box-shadow: none;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+div[data-baseweb="input"] > div:focus-within,
+div[data-baseweb="select"] > div:focus-within,
+div[data-baseweb="textarea"] > div:focus-within,
+[data-testid="stNumberInput"] input:focus,
+[data-testid="stTextInput"] input:focus {
+  border-color: var(--calihome-purple);
+  box-shadow: 0 0 0 3px rgba(138,5,255,.10);
+}
+[data-testid="stMetric"] {
+  background: #FFFFFF;
+  border: 1px solid var(--calihome-border);
+  border-radius: 12px;
+  padding: 1rem 1.1rem;
+}
+[data-testid="stMetricLabel"] { color: var(--calihome-muted); font-weight: 550; }
+[data-testid="stMetricValue"] { color: var(--calihome-ink); font-weight: 760; letter-spacing: -.035em; }
+[data-testid="stDataFrame"], [data-testid="stTable"] {
+  border: 1px solid var(--calihome-border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+[data-testid="stExpander"] {
+  border: 1px solid var(--calihome-border);
+  border-radius: 10px;
+  background: #FFFFFF;
+}
+[data-testid="stTabs"] [role="tablist"] {
+  gap: .35rem;
+  border-bottom: 1px solid var(--calihome-border);
+}
+[data-testid="stTabs"] button[role="tab"] {
+  padding: .65rem .9rem;
+  font-weight: 620;
+}
+[data-testid="stTabs"] button[aria-selected="true"] {
+  color: var(--calihome-purple-deep);
+  border-bottom-color: var(--calihome-purple);
+}
+[data-testid="stAlert"] { border-radius: 10px; }
+div[data-testid="stPlotlyChart"] {
+  border: 1px solid var(--calihome-border);
+  border-radius: 11px;
+  padding: .4rem;
+  background: #FFFFFF;
+}
+hr { border-color: var(--calihome-border); }
+@media (max-width: 900px) {
+  .block-container { padding: 1.35rem 1rem 2.5rem; }
+}
+@media (max-width: 600px) {
+  .block-container { padding: 1rem .75rem 2rem; }
+  h1 { font-size: 1.8rem !important; }
+  h2 { font-size: 1.35rem !important; }
+  [data-testid="stMetric"] { padding: .8rem; }
+  .stButton > button, [data-testid="stFormSubmitButton"] > button {
+    width: 100%;
+  }
+}
+</style>
 """, unsafe_allow_html=True)
 
 # Light / Dark appearance
