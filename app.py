@@ -10,62 +10,14 @@ _source = Path(__file__).with_name("app_source_unpacked.py").read_text(encoding=
 # Shared interaction styling: sidebar active state + responsive hover cards.
 _CALIHOME_NAV_CSS = """
 <style>
-/* Desktop: pin the sidebar open without forcing mobile drawer positioning. */
-@media (min-width: 769px) {
-    [data-testid="stSidebar"],
-    section[data-testid="stSidebar"],
-    [data-testid="stSidebar"][aria-expanded="false"] {
-        display: block !important;
-        visibility: visible !important;
-        width: 280px !important;
-        min-width: 280px !important;
-        max-width: 280px !important;
-        flex: 0 0 280px !important;
-        margin-left: 0 !important;
-        transform: none !important;
-    }
-
-    [data-testid="stSidebar"] > div:first-child,
-    section[data-testid="stSidebar"] > div:first-child {
-        width: 280px !important;
-        min-width: 280px !important;
-        max-width: 280px !important;
-    }
-
-    [data-testid="stSidebarCollapseButton"],
-    [data-testid="stSidebarCollapsedControl"],
-    [data-testid="collapsedControl"],
-    [data-testid="stSidebarResizer"],
-    [data-testid="stSidebarResizeHandle"] {
-        display: none !important;
-        visibility: hidden !important;
-        pointer-events: none !important;
-    }
-
-    [data-testid="stMain"] {
-        flex: 1 1 auto !important;
-        min-width: 0 !important;
-        width: auto !important;
-    }
-
-    [data-testid="stMainBlockContainer"] {
-        width: 100% !important;
-        max-width: 100% !important;
-        min-width: 0 !important;
-        box-sizing: border-box !important;
-    }
+/* Let Streamlit control sidebar open/closed state at every screen size. */
+[data-testid="stSidebar"] {
+    box-sizing: border-box;
+    max-width: min(280px, 86vw) !important;
 }
 
-/* Mobile: do not override Streamlit's native drawer width, position or transform. */
+/* Keep the page canvas fluid when the sidebar is closed or the window is split. */
 @media (max-width: 768px) {
-    button[data-testid="stSidebarCollapseButton"],
-    [data-testid="stSidebarCollapsedControl"],
-    [data-testid="collapsedControl"] {
-        display: flex !important;
-        visibility: visible !important;
-        pointer-events: auto !important;
-    }
-
     [data-testid="stMain"],
     [data-testid="stMainBlockContainer"] {
         min-width: 0 !important;
