@@ -528,6 +528,13 @@ def _install_arabic_wrappers():
         return original_dataframe(data, *args, **kwargs)
     st.dataframe = translated_dataframe
 
+    def _translate_plot_value(value):
+        if isinstance(value, str):
+            return _tr_text(value)
+        if isinstance(value, (list, tuple, np.ndarray, pd.Series)):
+            return [_translate_plot_value(item) for item in value]
+        return value
+
     original_plotly_chart = st.plotly_chart
     def translated_plotly_chart(figure, *args, **kwargs):
         try:
@@ -535,19 +542,32 @@ def _install_arabic_wrappers():
                 figure.layout.title.text = _tr_text(figure.layout.title.text)
             for axis_name in ("xaxis", "yaxis", "xaxis2", "yaxis2"):
                 axis = getattr(figure.layout, axis_name, None)
-                if axis and axis.title and isinstance(axis.title.text, str):
-                    axis.title.text = _tr_text(axis.title.text)
+                if axis:
+                    if axis.title and isinstance(axis.title.text, str):
+                        axis.title.text = _tr_text(axis.title.text)
+                    if axis.ticktext is not None:
+                        axis.ticktext = _translate_plot_value(axis.ticktext)
             if figure.layout.legend and figure.layout.legend.title:
                 if isinstance(figure.layout.legend.title.text, str):
                     figure.layout.legend.title.text = _tr_text(figure.layout.legend.title.text)
-            if figure.layout.coloraxis and figure.layout.coloraxis.colorbar.title:
-                if isinstance(figure.layout.coloraxis.colorbar.title.text, str):
-                    figure.layout.coloraxis.colorbar.title.text = _tr_text(figure.layout.coloraxis.colorbar.title.text)
+            if figure.layout.coloraxis and figure.layout.coloraxis.colorbar:
+                colorbar = figure.layout.coloraxis.colorbar
+                if colorbar.title and isinstance(colorbar.title.text, str):
+                    colorbar.title.text = _tr_text(colorbar.title.text)
+                if colorbar.ticktext is not None:
+                    colorbar.ticktext = _translate_plot_value(colorbar.ticktext)
+            for annotation in figure.layout.annotations or []:
+                if isinstance(annotation.text, str):
+                    annotation.text = _tr_text(annotation.text)
             for trace in figure.data:
                 if isinstance(getattr(trace, "name", None), str):
                     trace.name = _tr_text(trace.name)
                 if isinstance(getattr(trace, "hovertemplate", None), str):
                     trace.hovertemplate = _tr_text(trace.hovertemplate)
+                for attribute in ("x", "y", "text", "hovertext"):
+                    value = getattr(trace, attribute, None)
+                    if value is not None:
+                        setattr(trace, attribute, _translate_plot_value(value))
         except Exception:
             pass
         return original_plotly_chart(figure, *args, **kwargs)
