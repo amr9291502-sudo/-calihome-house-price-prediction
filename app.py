@@ -371,7 +371,7 @@ if _css_anchor not in _source:
     raise RuntimeError("CaliHome style insertion point was not found.")
 _source = _source.replace(_css_anchor, _theme_css, 1)
 
-_sidebar_anchor = 'with st.sidebar:\n    st.markdown('<div class="ch-brand"><span class="ch-brand-mark">CH</span><span class="ch-brand-copy"><strong>CaliHome</strong><small>HOUSING INTELLIGENCE</small></span></div>', unsafe_allow_html=True)'
+_sidebar_anchor = 'with st.sidebar:\n    st.markdown("## ⌂ CaliHome")'
 _sidebar_replacement = '''# Standalone appearance switch at the very top of the sidebar.
 st.markdown("""
 <style>
