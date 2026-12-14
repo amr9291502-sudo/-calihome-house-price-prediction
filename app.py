@@ -485,7 +485,9 @@ hr { border-color: var(--ch-border); }
   .stButton > button, [data-testid="stFormSubmitButton"] > button,
   [data-testid="stDownloadButton"] > button { width: 100%; }
 }
-</style>'''
+</style>
+""", unsafe_allow_html=True)
+
 FEATURES = ['''
 if _css_anchor not in _source:
     raise RuntimeError("CaliHome style insertion point was not found.")
