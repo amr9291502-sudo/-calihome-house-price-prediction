@@ -1,0 +1,30 @@
+# Python environments
+.venv/
+.venv-*/
+venv/
+env/
+
+# Python cache and test artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Editors and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local secrets and environment variables
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Temporary files and logs
+*.log
+*.tmp
+# Reproducible model artifacts are generated/cached on first app run
+/artifacts/
