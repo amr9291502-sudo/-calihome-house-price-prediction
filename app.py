@@ -3,6 +3,7 @@ import base64
 import gzip
 from pathlib import Path
 import streamlit as st
+import plotly.io as pio
 
 _payload = Path(__file__).with_name("app_source.py.gz.b64").read_text(encoding="utf-8").strip()
 _source = gzip.decompress(base64.b64decode(_payload)).decode("utf-8")
@@ -447,6 +448,10 @@ if _sidebar_anchor not in _source:
     raise RuntimeError("CaliHome sidebar insertion point was not found.")
 _source = _source.replace(_sidebar_anchor, _sidebar_replacement, 1)
 _source = _source.replace('template="plotly_white"', 'template=("plotly_dark" if st.session_state.get("calihome_dark_mode", False) else "plotly_white")')
+_source = _source.replace("template='plotly_white'", 'template=("plotly_dark" if st.session_state.get("calihome_dark_mode", False) else "plotly_white")')
 
+
+
+pio.templates.default = "plotly_dark" if st.session_state.get("calihome_dark_mode", False) else "plotly_white"
 
 exec(compile(_source, "app.py", "exec"), globals())
