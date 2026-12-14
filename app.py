@@ -12,8 +12,9 @@ _CALIHOME_NAV_CSS = """
 <style>
 /* Desktop: pin the sidebar open without forcing mobile drawer positioning. */
 @media (min-width: 769px) {
+    [data-testid="stSidebar"],
     section[data-testid="stSidebar"],
-    section[data-testid="stSidebar"][aria-expanded="false"] {
+    [data-testid="stSidebar"][aria-expanded="false"] {
         display: block !important;
         visibility: visible !important;
         width: 280px !important;
@@ -24,16 +25,18 @@ _CALIHOME_NAV_CSS = """
         transform: none !important;
     }
 
+    [data-testid="stSidebar"] > div:first-child,
     section[data-testid="stSidebar"] > div:first-child {
         width: 280px !important;
         min-width: 280px !important;
         max-width: 280px !important;
     }
 
-    button[data-testid="stSidebarCollapseButton"],
+    [data-testid="stSidebarCollapseButton"],
     [data-testid="stSidebarCollapsedControl"],
     [data-testid="collapsedControl"],
-    [data-testid="stSidebarResizer"] {
+    [data-testid="stSidebarResizer"],
+    [data-testid="stSidebarResizeHandle"] {
         display: none !important;
         visibility: hidden !important;
         pointer-events: none !important;
