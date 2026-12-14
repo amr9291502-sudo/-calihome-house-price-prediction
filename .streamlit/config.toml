@@ -1,28 +1,30 @@
 [theme]
 base = "light"
-primaryColor = "#8A05FF"
+
+# Consistent CaliHome blue / teal palette
+primaryColor = "#2563EB"
 backgroundColor = "#FFFFFF"
-secondaryBackgroundColor = "#F4F0FF"
-textColor = "#0D0D0D"
-linkColor = "#6500CC"
-borderColor = "#E3E3E3"
-codeBackgroundColor = "#F4F0FF"
-codeTextColor = "#0D0D0D"
+secondaryBackgroundColor = "#F2F6FA"
+textColor = "#1B2A3A"
+linkColor = "#2563EB"
+borderColor = "#DEE6EE"
+codeBackgroundColor = "#F2F6FA"
+codeTextColor = "#1B2A3A"
 
 font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
 headingFont = "'Plus Jakarta Sans':https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&display=swap"
 
-dataframeBorderColor = "#E3E3E3"
-dataframeHeaderBackgroundColor = "#6500CC"
+dataframeBorderColor = "#DEE6EE"
+dataframeHeaderBackgroundColor = "#12324A"
 dataframeHeaderTextColor = "#FFFFFF"
 
-chartCategoricalColors = ["#8A05FF", "#6500CC", "#B98BFF", "#33ACFF", "#009E7A", "#6B6B6B"]
-chartSequentialColors = ["#F4F0FF", "#E7DBFF", "#D8BDFF", "#CBA8FF", "#B98BFF", "#A66BFF", "#9345FF", "#8124F2", "#710DDE", "#6500CC"]
+chartCategoricalColors = ["#2563EB", "#28AEBB", "#0F766E", "#7CBCC4", "#64748B", "#F59E0B"]
+chartSequentialColors = ["#EAF3FF", "#D6E8FF", "#B3D3FA", "#86B8F3", "#5A9AE8", "#3478CB", "#245FA6", "#1B477C", "#153657"]
 
 [theme.sidebar]
-backgroundColor = "#FBFAFF"
+backgroundColor = "#10283F"
 secondaryBackgroundColor = "#FFFFFF"
-borderColor = "#EAE5F2"
+borderColor = "#DEE6EE"
 
 [server]
 headless = true
