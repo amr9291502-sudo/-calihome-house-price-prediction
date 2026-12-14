@@ -422,7 +422,7 @@ elif page == "Market Map":
             zoom=3.4,
             center={"lat": 37.2, "lon": -119.7},
             map_style="open-street-map",
-            hover_data={}
+            hover_data={
                 "Latitude": ":.3f",
                 "Longitude": ":.3f",
                 TARGET: ":.2f",
