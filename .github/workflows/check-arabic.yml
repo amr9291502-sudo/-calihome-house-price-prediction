@@ -1,0 +1,41 @@
+name: Validate Arabic translation switch
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "app.py"
+      - "app_source_unpacked.py"
+      - ".github/workflows/check-arabic.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile Python sources
+        run: python -m py_compile app.py app_source_unpacked.py
+      - name: Check translation and page routes
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          source = Path("app_source_unpacked.py").read_text(encoding="utf-8")
+          checks = [
+              'key="calihome_language"', 'def _tr_text(value):',
+              'def _install_arabic_wrappers():', 'def translated_plotly_chart(',
+              'elif page == "Market Map":', '"نظرة عامة"',
+              '"استكشاف البيانات"', '"خريطة السوق"', '"توقع أسعار العقارات"',
+          ]
+          missing = [item for item in checks if item not in source]
+          if missing:
+              raise SystemExit(f"Missing: {missing}")
+          if "app_source_unpacked.py" not in Path("app.py").read_text(encoding="utf-8"):
+              raise SystemExit("The entry point does not load the localized source.")
+          print("Arabic interface validation passed.")
+          PY
