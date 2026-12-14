@@ -167,7 +167,7 @@ for _node in _tree.body:
         break
 
 _lines = _source.splitlines(keepends=True)
-_injection = "st.markdown(_CALIHOME_NAV_CSS, unsafe_allow_html=True)\\n" + "st.html(\"<script>\\n(() => {\\n  const lockEnglish = () => {\\n    const root = document.documentElement;\\n    if (root) {\\n      root.lang = \\\"en\\\";\\n      root.setAttribute(\\\"translate\\\", \\\"no\\\");\\n      root.classList.add(\\\"notranslate\\\");\\n    }\\n    if (document.body) {\\n      document.body.setAttribute(\\\"translate\\\", \\\"no\\\");\\n      document.body.classList.add(\\\"notranslate\\\");\\n    }\\n    let meta = document.querySelector('meta[name=\\\"google\\\"]');\\n    if (!meta) {\\n      meta = document.createElement(\\\"meta\\\");\\n      meta.name = \\\"google\\\";\\n      document.head.appendChild(meta);\\n    }\\n    meta.content = \\\"notranslate\\\";\\n  };\\n  lockEnglish();\\n  new MutationObserver(lockEnglish).observe(document.documentElement, {childList:true,subtree:true});\\n})();\\n</script>\")\n"
+_injection = "st.markdown(_CALIHOME_NAV_CSS, unsafe_allow_html=True)\n"
 
 if _page_config_end is not None:
     _lines.insert(_page_config_end, _injection)
