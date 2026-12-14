@@ -456,15 +456,26 @@ _TRANSLATIONS = {
     "Columns": "الأعمدة",
 }
 
-def _tr_text(value):
-    if not IS_ARABIC or not isinstance(value, str):
-        return value
-    result = value
+def _tr_fragment(fragment):
+    result = fragment
     for english in sorted(_TRANSLATIONS, key=len, reverse=True):
         arabic = _TRANSLATIONS[english]
         pattern = r"(?<![A-Za-z0-9_])" + re.escape(english) + r"(?![A-Za-z0-9_])"
         result = re.sub(pattern, arabic, result, flags=re.IGNORECASE)
     return result
+
+def _tr_text(value):
+    if not IS_ARABIC or not isinstance(value, str):
+        return value
+    # Preserve HTML tags and attributes (for example CSS class names); translate
+    # only the visible text between tags.
+    if "<" in value and ">" in value:
+        parts = re.split(r"(<[^>]+>)", value)
+        return "".join(
+            part if part.startswith("<") and part.endswith(">") else _tr_fragment(part)
+            for part in parts
+        )
+    return _tr_fragment(value)
 
 def _translated_frame(frame):
     translated = frame.copy()
