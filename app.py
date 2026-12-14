@@ -27,38 +27,69 @@ _CALIHOME_NAV_CSS = """
     }
 }
 
-/* Responsive metric row: cards wrap cleanly instead of squeezing their labels. */
+/* Responsive KPI layout:
+   Keep Streamlit's column components as flex items so cards retain real width.
+   Four columns on wide screens, two on medium screens, and one on phones. */
 div[data-testid="stHorizontalBlock"]:has(.metric-card) {
-    display: grid !important;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)) !important;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
     gap: 16px !important;
     align-items: stretch !important;
 }
 
 div[data-testid="stHorizontalBlock"]:has(.metric-card) > div[data-testid="column"] {
+    flex: 1 1 calc(25% - 12px) !important;
     width: auto !important;
-    min-width: 0 !important;
-    max-width: 100% !important;
-    flex: initial !important;
-}
-
-.metric-card {
-    width: 100% !important;
-    min-width: 0 !important;
-    height: 100% !important;
+    min-width: 200px !important;
+    max-width: calc(25% - 12px) !important;
     box-sizing: border-box !important;
 }
 
-.metric-label {
-    line-height: 1.4 !important;
+div[data-testid="column"]:has(.metric-card) > div,
+div[data-testid="column"]:has(.metric-card) [data-testid="stVerticalBlock"] {
+    width: 100% !important;
+    min-width: 0 !important;
+}
+
+.metric-card {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    min-height: 120px !important;
+    height: 100% !important;
+    box-sizing: border-box !important;
     overflow-wrap: normal !important;
+}
+
+.metric-label {
+    line-height: 1.45 !important;
+    overflow-wrap: break-word !important;
     word-break: normal !important;
 }
 
 .metric-value {
     font-size: clamp(18px, 1.8vw, 27px) !important;
     line-height: 1.2 !important;
-    overflow-wrap: anywhere !important;
+    overflow-wrap: break-word !important;
+    word-break: normal !important;
+}
+
+@media (max-width: 900px) {
+    div[data-testid="stHorizontalBlock"]:has(.metric-card) > div[data-testid="column"] {
+        flex-basis: calc(50% - 8px) !important;
+        max-width: calc(50% - 8px) !important;
+        min-width: 200px !important;
+    }
+}
+
+@media (max-width: 560px) {
+    div[data-testid="stHorizontalBlock"]:has(.metric-card) > div[data-testid="column"] {
+        flex-basis: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+    }
 }
 
 /* Sidebar navigation interaction states. */
