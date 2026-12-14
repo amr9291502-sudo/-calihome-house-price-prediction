@@ -13,6 +13,154 @@ if _old_nav not in _source:
     raise RuntimeError("CaliHome navigation hook was not found.")
 _source = _source.replace(_old_nav, _new_nav, 1)
 
+
+# Replace only the prediction UI; the trained estimator and training pipeline remain untouched.
+_old_prediction_ui = '''elif page == "Price Prediction":
+    hero("PREDICTION STUDIO", "Estimate a property's market value.",
+         "Adjust the property and neighborhood characteristics, then generate an estimate using the project's trained Random Forest model.")
+    model = bundle["reg_models"]["Random Forest"]
+    defaults = df[FEATURES].median()
+    st.markdown('<div class="panel">', unsafe_allow_html=True)
+    st.markdown("### Property characteristics")
+    st.caption("Values are initialized to dataset medians. Change any input to explore a different scenario.")
+    values = {}
+    descriptions = {
+        "MedInc": "Median income in the block group (in tens of thousands of USD).",
+        "HouseAge": "Median house age in years.",
+        "AveRooms": "Average number of rooms per household.",
+        "AveBedrms": "Average number of bedrooms per household.",
+        "Population": "Block-group population.",
+        "AveOccup": "Average household occupancy.",
+        "Latitude": "Geographic latitude.",
+        "Longitude": "Geographic longitude.",
+    }
+    cols = st.columns(2)
+    for i, feature in enumerate(FEATURES):
+        low = float(df[feature].quantile(.01))
+        high = float(df[feature].quantile(.99))
+        default = float(np.clip(defaults[feature], low, high))
+        with cols[i % 2]:
+            values[feature] = st.number_input(
+                feature, min_value=low, max_value=high, value=default,
+                help=descriptions[feature], format="%.4f"
+            )
+    st.markdown('</div>', unsafe_allow_html=True)
+    if st.button("Calculate estimated value", use_container_width=False):
+        row = pd.DataFrame([values], columns=FEATURES)
+        for col, (low, high) in bundle["limits"].items():
+            row[col] = row[col].clip(low, high)
+        prediction = float(model.predict(row)[0])
+        st.markdown('<div class="panel">', unsafe_allow_html=True)
+        st.markdown("#### Estimated median house value")
+        st.markdown(f'<div style="font-family:Manrope;font-size:42px;font-weight:800;color:#2864DC">{money_from_target(prediction)}</div>',
+                    unsafe_allow_html=True)
+        st.caption(f"Model output: {prediction:.4f} × $100,000")
+        st.progress(float(np.clip(prediction / 5.0, 0, 1)))
+        st.info("This is a model estimate based on historical dataset patterns, not a formal appraisal or a live property quote.")
+        st.markdown('</div>', unsafe_allow_html=True)
+    st.caption("Note: the dataset target is expressed in units of $100,000. The displayed dollar amount converts that unit.")'''
+_new_prediction_ui = '''elif page == "Price Prediction":
+    hero("PREDICTION STUDIO", "Estimate a property's market value.",
+         "Enter eight California Housing signals. The original Random Forest model and training-fitted preprocessing are retained.")
+    model = bundle["reg_models"]["Random Forest"]
+    defaults = df[FEATURES].median()
+    labels = {
+        "MedInc": ("Median household income", "In units of $10,000 USD; e.g. 8.5 means $85,000."),
+        "HouseAge": ("Median house age", "Years."),
+        "AveRooms": ("Average rooms per household", "Rooms per household."),
+        "AveBedrms": ("Average bedrooms per household", "Bedrooms per household."),
+        "Population": ("Neighborhood population", "People in the census block group."),
+        "AveOccup": ("Average household occupancy", "People per household."),
+        "Latitude": ("Latitude", "Decimal degrees; California coverage approximately 32–42° N."),
+        "Longitude": ("Longitude", "Decimal degrees; California coverage approximately −125 to −114°."),
+    }
+    st.markdown("""
+    <style>
+    .prediction-panel {background:var(--secondary-background-color);border:1px solid rgba(138,5,255,.22);
+      border-radius:18px;padding:1.1rem 1.2rem;margin:.4rem 0 1rem;}
+    .prediction-submit button {background:linear-gradient(100deg,#8A05FF,#6500CC)!important;
+      color:white!important;border:0!important;border-radius:12px!important;font-weight:700!important;
+      min-height:3rem;box-shadow:0 7px 20px rgba(138,5,255,.2);}
+    .prediction-result {border:1px solid rgba(138,5,255,.35);border-radius:18px;padding:1.4rem;
+      background:linear-gradient(135deg,rgba(138,5,255,.12),rgba(101,0,204,.035));}
+    </style>
+    """, unsafe_allow_html=True)
+    st.markdown('<div class="prediction-panel">', unsafe_allow_html=True)
+    st.markdown("### Property & neighborhood details")
+    st.caption("Defaults use dataset medians. Feature names sent to the model remain unchanged.")
+    values = {}
+    with st.form("calihome_prediction_form", clear_on_submit=False):
+        cols = st.columns(2)
+        for i, feature in enumerate(FEATURES):
+            low = float(df[feature].quantile(.01))
+            high = float(df[feature].quantile(.99))
+            default = float(np.clip(defaults[feature], low, high))
+            label, help_text = labels[feature]
+            with cols[i % 2]:
+                if feature == "HouseAge":
+                    values[feature] = st.number_input(label, min_value=max(1, int(np.ceil(low))),
+                        max_value=max(1, int(np.floor(high))), value=int(round(default)),
+                        step=1, format="%d", help=help_text)
+                elif feature == "Population":
+                    values[feature] = st.number_input(label, min_value=max(1, int(np.ceil(low))),
+                        max_value=max(1, int(np.floor(high))), value=max(1, int(round(default))),
+                        step=1, format="%d", help=help_text)
+                elif feature in ("Latitude", "Longitude"):
+                    geo_min, geo_max = ((32.0, 42.5) if feature == "Latitude" else (-125.0, -114.0))
+                    values[feature] = st.number_input(label, min_value=geo_min, max_value=geo_max,
+                        value=float(np.clip(default, geo_min, geo_max)), step=0.001,
+                        format="%.4f", help=help_text)
+                else:
+                    min_value = max(0.0001, low)
+                    values[feature] = st.number_input(label, min_value=min_value, max_value=max(high, min_value),
+                        value=float(np.clip(default, min_value, max(high, min_value))),
+                        step=0.01 if feature in ("MedInc", "AveOccup") else 0.1,
+                        format="%.3f", help=help_text)
+        submitted = st.form_submit_button("✦  Generate property estimate", use_container_width=True)
+    st.markdown('</div>', unsafe_allow_html=True)
+
+    if submitted:
+        errors = []
+        for feature in ("MedInc", "AveRooms", "AveBedrms", "Population", "AveOccup", "HouseAge"):
+            if not np.isfinite(float(values[feature])) or float(values[feature]) <= 0:
+                errors.append(f"{labels[feature][0]} must be greater than zero.")
+        if values["AveBedrms"] > values["AveRooms"]:
+            errors.append("Average bedrooms cannot exceed average rooms per household.")
+        if not 32.0 <= values["Latitude"] <= 42.5:
+            errors.append("Latitude must be within the California coverage range (32–42.5° N).")
+        if not -125.0 <= values["Longitude"] <= -114.0:
+            errors.append("Longitude must be within the California coverage range (−125 to −114°).")
+        if errors:
+            for message in errors:
+                st.error(message)
+        else:
+            # Preserve the exact training feature order and training-fitted IQR clipping.
+            row = pd.DataFrame([[values[name] for name in FEATURES]], columns=FEATURES)
+            if list(row.columns) != FEATURES:
+                raise RuntimeError("Prediction feature order does not match the training schema.")
+            for col, (low, high) in bundle["limits"].items():
+                row[col] = row[col].clip(low, high)
+            row = row[FEATURES]
+            try:
+                prediction = float(model.predict(row)[0])
+                st.markdown('<div class="prediction-result">', unsafe_allow_html=True)
+                st.markdown("#### Estimated median house value")
+                st.markdown(f'<div style="font-size:2.55rem;font-weight:800;color:#8A05FF;line-height:1.2">{money_from_target(prediction)}</div>',
+                            unsafe_allow_html=True)
+                st.caption(f"Random Forest output: {prediction:.4f} × $100,000")
+                st.info("This is a statistical estimate from historical California Housing data, not a formal appraisal or live listing price.")
+                st.markdown('</div>', unsafe_allow_html=True)
+                with st.expander("Review values sent to the model"):
+                    st.dataframe(row, use_container_width=True, hide_index=True)
+            except Exception as exc:
+                st.error("The model could not generate an estimate for these inputs.")
+                st.exception(exc)
+    st.caption("Income is measured in $10,000 units. The model target is measured in $100,000 units and is converted to dollars for display.")'''
+if _old_prediction_ui not in _source:
+    raise RuntimeError("Original prediction form was not found; deployment halted safely.")
+_source = _source.replace(_old_prediction_ui, _new_prediction_ui, 1)
+
+
 _old_page = 'elif page == "Price Prediction":'
 _new_page = '''elif page == "Market Map":
     from market_map import render_market_map
