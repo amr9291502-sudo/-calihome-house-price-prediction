@@ -9,6 +9,7 @@ The interface uses an original premium SaaS design system inspired by modern dev
 - Custom CaliHome brand treatment and sidebar navigation.
 - Responsive KPI cards, clean analytical panels, and subtle hover/fade interactions.
 - Consistent Plotly chart styling and mobile-friendly layouts.
+- User-selectable **Light** and **Dark** appearance modes.
 
 ## Application pages
 
@@ -56,9 +57,9 @@ House/
 Open PowerShell in the project directory:
 
 ```powershell
-cd D:\califor_pred\House\House
+cd D:\\califor_pred\\House\\House
 python -m venv .venv
-.\.venv\Scripts\Activate.ps1
+.\\.venv\\Scripts\\Activate.ps1
 python -m pip install --upgrade pip
 pip install -r requirements.txt
 streamlit run app.py
@@ -67,7 +68,7 @@ streamlit run app.py
 If the virtual environment already exists, activate it and run the app:
 
 ```powershell
-.\.venv\Scripts\Activate.ps1
+.\\.venv\\Scripts\\Activate.ps1
 streamlit run app.py
 ```
 
@@ -84,9 +85,11 @@ python -m pytest -v
 - The first run may need internet access so scikit-learn can retrieve the California Housing dataset if it is not cached locally.
 - Plotly's geographic map uses an online basemap style.
 - Prediction history is stored in the current Streamlit session and can be exported as CSV.
+- This GitHub repository is public. Do not commit API keys, credentials, private datasets, or other secrets.
 
 ## Deploy on Streamlit Community Cloud
 
-1. Connect this public GitHub repository to Streamlit Community Cloud.
-2. Set the app entry point to `app.py`.
-3. The first app start downloads the California Housing dataset and trains/caches the model suites when needed.
+1. Sign in to [Streamlit Community Cloud](https://share.streamlit.io/).
+2. Connect this public GitHub repository.
+3. Select the default branch and set the app entry point to `app.py`.
+4. Deploy. The first app start downloads the California Housing dataset and trains/caches the model suites when needed.
