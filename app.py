@@ -10,28 +10,103 @@ _source = Path(__file__).with_name("app_source_unpacked.py").read_text(encoding=
 # Shared interaction styling: sidebar active state + responsive hover cards.
 _CALIHOME_NAV_CSS = """
 <style>
-/* Keep the left workspace sidebar permanently visible and expanded. */
-[data-testid="stSidebar"],
-[data-testid="stSidebar"][aria-expanded="false"] {
-    display: block !important;
-    visibility: visible !important;
-    width: 285px !important;
-    min-width: 285px !important;
-    max-width: 285px !important;
-    margin-left: 0 !important;
-    transform: translateX(0) !important;
+/* Desktop: pin the sidebar open without forcing mobile drawer positioning. */
+@media (min-width: 769px) {
+    section[data-testid="stSidebar"],
+    section[data-testid="stSidebar"][aria-expanded="false"] {
+        display: block !important;
+        visibility: visible !important;
+        width: 280px !important;
+        min-width: 280px !important;
+        max-width: 280px !important;
+        flex: 0 0 280px !important;
+        margin-left: 0 !important;
+        transform: none !important;
+    }
+
+    section[data-testid="stSidebar"] > div:first-child {
+        width: 280px !important;
+        min-width: 280px !important;
+        max-width: 280px !important;
+    }
+
+    button[data-testid="stSidebarCollapseButton"],
+    [data-testid="stSidebarCollapsedControl"],
+    [data-testid="collapsedControl"],
+    [data-testid="stSidebarResizer"] {
+        display: none !important;
+        visibility: hidden !important;
+        pointer-events: none !important;
+    }
+
+    [data-testid="stMain"] {
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+        width: auto !important;
+    }
+
+    [data-testid="stMainBlockContainer"] {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
+    }
 }
-[data-testid="stSidebar"] > div:first-child {
-    width: 285px !important;
-    min-width: 285px !important;
+
+/* Mobile: do not override Streamlit's native drawer width, position or transform. */
+@media (max-width: 768px) {
+    button[data-testid="stSidebarCollapseButton"],
+    [data-testid="stSidebarCollapsedControl"],
+    [data-testid="collapsedControl"] {
+        display: flex !important;
+        visibility: visible !important;
+        pointer-events: auto !important;
+    }
+
+    [data-testid="stMain"],
+    [data-testid="stMainBlockContainer"] {
+        min-width: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
 }
-[data-testid="stSidebarCollapseButton"],
-[data-testid="stSidebarCollapsedControl"] {
-    display: none !important;
-    visibility: hidden !important;
-    pointer-events: none !important;
+
+/* Responsive metric row: cards wrap cleanly instead of squeezing their labels. */
+div[data-testid="stHorizontalBlock"]:has(.metric-card) {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)) !important;
+    gap: 16px !important;
+    align-items: stretch !important;
 }
-/* Sidebar navigation */
+
+div[data-testid="stHorizontalBlock"]:has(.metric-card) > div[data-testid="column"] {
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    flex: initial !important;
+}
+
+.metric-card {
+    width: 100% !important;
+    min-width: 0 !important;
+    height: 100% !important;
+    box-sizing: border-box !important;
+}
+
+.metric-label {
+    line-height: 1.4 !important;
+    overflow-wrap: normal !important;
+    word-break: normal !important;
+}
+
+.metric-value {
+    font-size: clamp(18px, 1.8vw, 27px) !important;
+    line-height: 1.2 !important;
+    overflow-wrap: anywhere !important;
+}
+
+/* Sidebar navigation interaction states. */
 [data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] label,
 [data-testid="stSidebar"] [role="radiogroup"] > label {
     position: relative !important;
@@ -50,11 +125,13 @@ _CALIHOME_NAV_CSS = """
         box-shadow 220ms ease,
         transform 220ms ease !important;
 }
+
 [data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] label:hover,
 [data-testid="stSidebar"] [role="radiogroup"] > label:hover {
     background: rgba(59, 130, 246, 0.12) !important;
     border-color: rgba(96, 165, 250, 0.24) !important;
 }
+
 [data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] label:has(input:checked),
 [data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] label:has([aria-checked="true"]),
 [data-testid="stSidebar"] [role="radiogroup"] > label:has(input:checked),
@@ -71,6 +148,7 @@ _CALIHOME_NAV_CSS = """
     transform: translateX(3px) !important;
     animation: calihome-banner-arrive 300ms cubic-bezier(.2,.8,.2,1) both;
 }
+
 @keyframes calihome-banner-arrive {
     from {
         opacity: .55;
@@ -84,8 +162,7 @@ _CALIHOME_NAV_CSS = """
     }
 }
 
-/* Dashboard cards and KPI tiles: lift + soft blue highlight on hover.
-   The normal colors are untouched; the effect disappears automatically on mouse leave. */
+/* Dashboard cards: subtle hover lift on devices that support hover. */
 [data-testid="stMetric"],
 [data-testid="stVerticalBlockBorderWrapper"],
 div[class*="metric-card"],
