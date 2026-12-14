@@ -1,15 +1,15 @@
 [theme]
-base = "light"
+base = "dark"
 
 # Consistent CaliHome blue / teal palette
-primaryColor = "#2563EB"
-backgroundColor = "#FFFFFF"
-secondaryBackgroundColor = "#F2F6FA"
-textColor = "#1B2A3A"
-linkColor = "#2563EB"
-borderColor = "#DEE6EE"
-codeBackgroundColor = "#F2F6FA"
-codeTextColor = "#1B2A3A"
+primaryColor = "#27B6C5"
+backgroundColor = "#06152B"
+secondaryBackgroundColor = "#102A44"
+textColor = "#EAF3FB"
+linkColor = "#69DCE2"
+borderColor = "#29445E"
+codeBackgroundColor = "#0D253E"
+codeTextColor = "#EAF3FB"
 
 font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
 headingFont = "'Plus Jakarta Sans':https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&display=swap"
@@ -22,9 +22,9 @@ chartCategoricalColors = ["#2563EB", "#28AEBB", "#0F766E", "#7CBCC4", "#64748B",
 chartSequentialColors = ["#EAF3FF", "#D6E8FF", "#B3D3FA", "#86B8F3", "#5A9AE8", "#3478CB", "#245FA6", "#1B477C", "#153657"]
 
 [theme.sidebar]
-backgroundColor = "#10283F"
-secondaryBackgroundColor = "#FFFFFF"
-borderColor = "#DEE6EE"
+backgroundColor = "#06172D"
+secondaryBackgroundColor = "#0C2944"
+borderColor = "#29445E"
 
 [server]
 headless = true
