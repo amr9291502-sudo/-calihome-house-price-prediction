@@ -180,13 +180,14 @@ st.html('''<script>
     target.id = "google_translate_element";
     host.appendChild(target);
     doc.body.appendChild(host);
-    window.googleTranslateElementInit = function () {
-      if (window.google && window.google.translate) {
-        new window.google.translate.TranslateElement({
+    const win = doc.defaultView;
+    win.googleTranslateElementInit = function () {
+      if (win.google && win.google.translate) {
+        new win.google.translate.TranslateElement({
           pageLanguage: "en",
           includedLanguages: "en,ar",
           autoDisplay: false,
-          layout: window.google.translate.TranslateElement.InlineLayout.SIMPLE
+          layout: win.google.translate.TranslateElement.InlineLayout.SIMPLE
         }, "google_translate_element");
       }
     };
