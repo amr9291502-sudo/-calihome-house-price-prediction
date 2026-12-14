@@ -92,6 +92,21 @@ div[data-testid="column"]:has(.metric-card) [data-testid="stVerticalBlock"] {
     }
 }
 
+/* Global glass surfaces aligned with the CaliHome night background. */
+[data-testid="stVerticalBlockBorderWrapper"] {
+    background: linear-gradient(145deg, rgba(12,43,70,.82), rgba(6,27,49,.88)) !important;
+    border: 1px solid rgba(105,205,224,.24) !important;
+    border-radius: 18px !important;
+    box-shadow: 0 12px 32px rgba(0,8,22,.20), inset 0 1px 0 rgba(210,243,255,.04) !important;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+[data-testid="stDataFrame"], [data-testid="stTable"], [data-testid="stPlotlyChart"] {
+    background: rgba(7,29,51,.70) !important;
+    border: 1px solid rgba(105,205,224,.20) !important;
+    border-radius: 16px !important;
+}
+
 /* Sidebar navigation interaction states. */
 [data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] label,
 [data-testid="stSidebar"] [role="radiogroup"] > label {
