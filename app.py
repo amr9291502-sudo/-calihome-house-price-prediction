@@ -10,10 +10,10 @@ import streamlit as st
 _payload = Path(__file__).with_name("app_source.py.gz.b64").read_text(encoding="utf-8").strip()
 _source = gzip.decompress(base64.b64decode(_payload)).decode("utf-8")
 
-# Style the selected sidebar navigation item. Inject this AFTER set_page_config
-# (which must be the first Streamlit command) but BEFORE the navigation widgets.
+# Shared interaction styling: sidebar active state + responsive hover cards.
 _CALIHOME_NAV_CSS = """
 <style>
+/* Sidebar navigation */
 [data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] label,
 [data-testid="stSidebar"] [role="radiogroup"] > label {
     position: relative !important;
@@ -65,9 +65,67 @@ _CALIHOME_NAV_CSS = """
         filter: brightness(1);
     }
 }
+
+/* Dashboard cards and KPI tiles: lift + soft blue highlight on hover.
+   The normal colors are untouched; the effect disappears automatically on mouse leave. */
+[data-testid="stMetric"],
+[data-testid="stVerticalBlockBorderWrapper"],
+div[class*="metric-card"],
+div[class*="kpi-card"],
+div[class*="stat-card"],
+div[class*="dashboard-card"],
+div[class*="insight-card"],
+div[class*="model-card"],
+div[class*="feature-card"],
+div[class*="info-card"],
+div[class*="custom-card"],
+div[class*="card-container"] {
+    transition:
+        transform 240ms cubic-bezier(.2,.8,.2,1),
+        box-shadow 240ms ease,
+        border-color 240ms ease,
+        filter 240ms ease !important;
+    transform-origin: center center;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    [data-testid="stMetric"]:hover,
+    [data-testid="stVerticalBlockBorderWrapper"]:hover,
+    div[class*="metric-card"]:hover,
+    div[class*="kpi-card"]:hover,
+    div[class*="stat-card"]:hover,
+    div[class*="dashboard-card"]:hover,
+    div[class*="insight-card"]:hover,
+    div[class*="model-card"]:hover,
+    div[class*="feature-card"]:hover,
+    div[class*="info-card"]:hover,
+    div[class*="custom-card"]:hover,
+    div[class*="card-container"]:hover {
+        transform: translateY(-5px) scale(1.012) !important;
+        border-color: rgba(71, 153, 190, 0.55) !important;
+        box-shadow:
+            0 12px 28px rgba(31, 91, 121, 0.16),
+            0 0 0 1px rgba(92, 177, 207, 0.18) !important;
+        filter: brightness(1.015);
+        z-index: 5;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     [data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] label,
-    [data-testid="stSidebar"] [role="radiogroup"] > label {
+    [data-testid="stSidebar"] [role="radiogroup"] > label,
+    [data-testid="stMetric"],
+    [data-testid="stVerticalBlockBorderWrapper"],
+    div[class*="metric-card"],
+    div[class*="kpi-card"],
+    div[class*="stat-card"],
+    div[class*="dashboard-card"],
+    div[class*="insight-card"],
+    div[class*="model-card"],
+    div[class*="feature-card"],
+    div[class*="info-card"],
+    div[class*="custom-card"],
+    div[class*="card-container"] {
         transition: none !important;
         animation: none !important;
     }
