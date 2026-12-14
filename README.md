@@ -9,6 +9,7 @@ This repository is being populated from the uploaded `CaliHome_Streamlit_Project
 The app includes these views:
 - Overview
 - Explore Data
+- Market Map — filter California block-group observations by median house value and income, compare value/income/age signals, explore point and density layers, inspect summary statistics, and export filtered observations.
 - Price Prediction
 - Regression Lab
 - Market Segments
@@ -38,7 +39,7 @@ streamlit run app.py
 - Compares KMeans and Agglomerative clustering and reports Random Forest feature importance.
 - Caches the dataset and trained models within Streamlit.
 
-The first run requires internet access to download the public California Housing dataset if it is not already cached. Model training can take a few minutes on the first launch.
+The first run requires internet access to download the public California Housing dataset if it is not already cached. Model training can take a few minutes on the first launch. The Market Map uses the same historical dataset coordinates and OpenStreetMap basemap tiles; it is not a live listings map or a current property valuation service.
 
 ## Deploy on Streamlit Community Cloud
 
