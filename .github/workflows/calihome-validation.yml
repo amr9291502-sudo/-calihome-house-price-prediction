@@ -46,7 +46,7 @@ jobs:
           missing = [page for page in required_pages if page not in source]
           assert not missing, f"Missing expected page content: {missing}"
 
-          feature_match = re.search(r"FEATURES\\s*=\\s*\\[(.*?)\\]", source, re.S)
+          feature_match = re.search(r"FEATURES\s*=\s*\[(.*?)\]", source, re.S)
           assert feature_match, "Could not locate the model feature schema."
           feature_order = re.findall(r"""['"]([A-Za-z]+)['"]""", feature_match.group(1))
           expected = ["MedInc", "HouseAge", "AveRooms", "AveBedrms",
