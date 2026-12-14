@@ -51,3 +51,34 @@ The first run requires internet access to download the public California Housing
 ## Limitations and privacy
 
 This is an educational model trained on historical census-derived data, not a current property appraisal. Do not commit secrets, credentials, or private datasets to this public repository.
+
+## NeoStrat interface
+
+The current redesign uses a NeoStrat Brutalist + modern SaaS visual system:
+- Light identity: warm yellow, charcoal, sage, white, and restrained purple actions.
+- Dark identity: deep navy surfaces with high-contrast text and purple interaction accents.
+- Cabinet Grotesk headings and Satoshi body typography (with local system fallbacks).
+- Shared controls, integrated Streamlit number-input controls, responsive layouts, and reduced-motion support.
+- A persistent sidebar appearance switch; Plotly charts and Market Map tiles follow the selected theme.
+- Existing Random Forest prediction inputs, feature order, preprocessing limits, and model pipeline remain intact.
+
+The application currently exposes the seven core sections plus the existing Market Map view.
+
+## Validation
+
+Run static checks:
+
+```bash
+python -m py_compile app.py market_map.py streamlit_app.py
+```
+
+Run the browser smoke test (requires internet on first launch to download the California Housing dataset):
+
+```bash
+pip install -r requirements.txt
+pip install playwright
+playwright install chromium
+python tests/streamlit_smoke.py
+```
+
+The browser smoke test navigates all eight views, submits a real Random Forest prediction, checks the eight native number inputs and their +/- controls, switches themes, and checks mobile horizontal overflow. GitHub Actions runs these checks on pushes to the redesign branch.

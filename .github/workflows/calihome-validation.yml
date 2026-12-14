@@ -1,0 +1,117 @@
+name: CaliHome code validation
+
+on:
+  push:
+    branches:
+      - redesign/calihome-premium-ui
+
+permissions:
+  contents: read
+
+jobs:
+  syntax-and-source-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile Streamlit entry points
+        run: python -m py_compile app.py market_map.py streamlit_app.py
+      - name: Validate compressed application source and preserved ML contract
+        run: |
+          python - <<'PY'
+          import ast
+          import base64
+          import gzip
+          import pathlib
+          import re
+          import tomllib
+
+          root = pathlib.Path(".")
+          app = (root / "app.py").read_text(encoding="utf-8")
+          market_map = (root / "market_map.py").read_text(encoding="utf-8")
+          payload = (root / "app_source.py.gz.b64").read_text(encoding="utf-8").strip()
+          source = gzip.decompress(base64.b64decode(payload)).decode("utf-8")
+          theme = tomllib.loads((root / ".streamlit/config.toml").read_text(encoding="utf-8"))
+
+          ast.parse(app, filename="app.py")
+          ast.parse(market_map, filename="market_map.py")
+          ast.parse(source, filename="decoded_app_source.py")
+
+          assignments = {
+              node.targets[0].id: ast.literal_eval(node.value)
+              for node in ast.walk(ast.parse(app))
+              if isinstance(node, ast.Assign)
+              and len(node.targets) == 1
+              and isinstance(node.targets[0], ast.Name)
+              and node.targets[0].id in {"_css_anchor", "_sidebar_anchor"}
+          }
+          assert assignments.get("_css_anchor") in source, "CSS insertion anchor no longer matches source."
+          assert assignments.get("_sidebar_anchor") in source, "Sidebar insertion anchor no longer matches source."
+
+          required_pages = [
+              "Overview", "Explore Data", "Price Prediction", "Regression Lab",
+              "Market Segments", "Model Insights", "About the Project"
+          ]
+          missing = [page for page in required_pages if page not in source]
+          assert not missing, f"Missing expected page content: {missing}"
+
+          feature_match = re.search(r"FEATURES\s*=\s*\[(.*?)\]", source, re.S)
+          assert feature_match, "Could not locate the model feature schema."
+          feature_order = re.findall(r"""['"]([A-Za-z]+)['"]""", feature_match.group(1))
+          expected = ["MedInc", "HouseAge", "AveRooms", "AveBedrms",
+                      "Population", "AveOccup", "Latitude", "Longitude"]
+          assert feature_order[:8] == expected, (
+              f"Prediction feature order changed: {feature_order[:8]}"
+          )
+
+          assert 'bundle["reg_models"]["Random Forest"]' in app
+          assert "model.predict(row)" in app
+          assert "calihome_dark_mode" in app
+          assert 'data-theme="' in app
+          assert "plotly_dark" in app and "plotly_white" in app
+          assert "carto-darkmatter" in market_map
+          assert "map_style" in market_map
+
+          design_tokens = [
+              "#FFE17C", "#171E19", "#B7C6C2", "#111827", "#182234",
+              "#202C40", "#F5F5F7", "#A5ADBB", "#303C50", "#A64DFF",
+              "Cabinet Grotesk", "Satoshi", "data-theme", "stNumberInput",
+              "4px 4px 0", "max-width:767px"
+          ]
+          missing_tokens = [token for token in design_tokens if token not in app]
+          assert not missing_tokens, f"Missing design-system requirements: {missing_tokens}"
+          assert theme["theme"]["backgroundColor"] == "#FFFFFF"
+          assert theme["theme"]["textColor"] == "#171E19"
+
+          print("PASS: Python syntax, compressed app source, seven main pages,")
+          print("      prediction feature order, Random Forest call, and theme hooks.")
+          PY
+
+  streamlit-browser-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install application and browser test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt playwright
+          python -m playwright install --with-deps chromium
+      - name: Run Streamlit browser smoke tests
+        run: python tests/streamlit_smoke.py
+      - name: Upload Streamlit logs on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: calihome-streamlit-smoke-log
+          path: streamlit-smoke.log
+          if-no-files-found: ignore
