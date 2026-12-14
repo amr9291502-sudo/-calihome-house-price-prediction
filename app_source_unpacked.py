@@ -259,6 +259,326 @@ def money_from_target(value):
     # California Housing target is measured in units of $100,000.
     return f"${value * 100000:,.0f}"
 
+
+# ------------------------------------------------------------
+# Interface language support (English / Arabic)
+# ------------------------------------------------------------
+import re
+
+_TRANSLATIONS = {
+    "English": "الإنجليزية",
+    "العربية": "العربية",
+    "Language / اللغة": "اللغة",
+    "Overview": "نظرة عامة",
+    "Explore Data": "استكشاف البيانات",
+    "Market Map": "خريطة السوق",
+    "Price Prediction": "توقع أسعار العقارات",
+    "Regression Lab": "معمل الانحدار",
+    "Market Segments": "شرائح السوق",
+    "Model Insights": "تحليل النماذج",
+    "About the Project": "عن المشروع",
+    "WORKSPACE": "مساحة العمل",
+    "PROJECT STATUS": "حالة المشروع",
+    "Data pipeline ready": "مسار البيانات جاهز",
+    "7 predictive models": "7 نماذج تنبؤية",
+    "2 clustering approaches": "طريقتان للتجميع",
+    "California Housing · ML Analytics": "الإسكان في كاليفورنيا · تحليلات تعلم الآلة",
+    "Built with Streamlit & scikit-learn": "تم التطوير باستخدام Streamlit و scikit-learn",
+    "CALIFORNIA HOUSING · ANALYTICS": "الإسكان في كاليفورنيا · التحليلات",
+    "A clearer view of the housing market.": "رؤية أوضح لسوق الإسكان.",
+    "An interactive machine-learning workspace for exploring California housing data, estimating property values, and comparing predictive models.": "منصة تفاعلية لتعلم الآلة تستكشف بيانات الإسكان في كاليفورنيا، وتقدّر قيم العقارات، وتقارن بين النماذج التنبؤية.",
+    "Properties in dataset": "العقارات في مجموعة البيانات",
+    "Observations available": "سجل متاح",
+    "Input variables": "المتغيرات المدخلة",
+    "Property & location signals": "خصائص العقار ومؤشرات الموقع",
+    "Top regression model": "أفضل نموذج انحدار",
+    "Top classification model": "أفضل نموذج تصنيف",
+    "Market snapshot": "لمحة عن السوق",
+    "A quick look at the distribution and geography of the dataset.": "نظرة سريعة على توزيع البيانات ومواقعها الجغرافية.",
+    "House value distribution": "توزيع قيم المنازل",
+    "Median value (× $100,000)": "القيمة الوسيطة (× 100,000 دولار)",
+    "Number of records": "عدد السجلات",
+    "Where the observations are located": "التوزيع الجغرافي للسجلات",
+    "What this workspace contains": "ماذا تحتوي هذه المنصة؟",
+    "Explore the data": "استكشف البيانات",
+    "Understand distributions, missing values, correlations, and geographic patterns.": "افهم التوزيعات والقيم المفقودة والارتباطات والأنماط الجغرافية.",
+    "Estimate a home value": "قدّر قيمة منزل",
+    "Use the trained Random Forest regression model to produce an instant estimate.": "استخدم نموذج الغابة العشوائية المدرّب للحصول على تقدير فوري.",
+    "Compare machine learning": "قارن نماذج تعلم الآلة",
+    "Review regression, classification, clustering, and feature importance results.": "راجع نتائج الانحدار والتصنيف والتجميع وأهمية الخصائص.",
+    "DATA EXPLORER": "مستكشف البيانات",
+    "Know the data before the model.": "افهم البيانات قبل بناء النموذج.",
+    "Explore the California Housing dataset used throughout the project.": "استكشف مجموعة بيانات الإسكان في كاليفورنيا المستخدمة في المشروع.",
+    "Rows": "عدد الصفوف",
+    "Columns": "عدد الأعمدة",
+    "Missing values": "القيم المفقودة",
+    "Duplicate rows": "الصفوف المكررة",
+    "Dataset preview": "معاينة مجموعة البيانات",
+    "Feature distributions": "توزيعات الخصائص",
+    "Choose a variable": "اختر متغيرًا",
+    "Correlation map": "خريطة الارتباط",
+    "Geographic value map": "الخريطة الجغرافية للقيم",
+    "CALIFORNIA HOUSING · GEOGRAPHY": "الإسكان في كاليفورنيا · الجغرافيا",
+    "Explore California's housing landscape.": "استكشف خريطة الإسكان في كاليفورنيا.",
+    "Browse the locations of the dataset observations and see how median house values vary across the state.": "تصفح مواقع السجلات في مجموعة البيانات وشاهد اختلاف القيم الوسيطة للمنازل في أنحاء الولاية.",
+    "Map filters": "إعدادات تصفية الخريطة",
+    "Narrow the observations by median house value and choose how many locations to display.": "حدد نطاق قيم المنازل الوسيطة واختر عدد المواقع التي تريد عرضها.",
+    "Median house value range (× $100,000)": "نطاق القيمة الوسيطة للمنزل (× 100,000 دولار)",
+    "The dataset target is measured in units of $100,000.": "القيمة المستهدفة في مجموعة البيانات مقاسة بوحدات 100,000 دولار.",
+    "Maximum locations on the map": "الحد الأقصى للمواقع على الخريطة",
+    "No observations fall within this value range. Widen the slider to show locations.": "لا توجد سجلات ضمن نطاق القيم المحدد. وسّع النطاق لعرض المواقع.",
+    "Matching observations": "السجلات المطابقة",
+    "Records inside the selected range": "السجلات ضمن النطاق المحدد",
+    "Locations displayed": "المواقع المعروضة",
+    "Sample shown on the map": "عينة ظاهرة على الخريطة",
+    "Average house value": "متوسط قيمة المنزل",
+    "Average of matching records": "متوسط السجلات المطابقة",
+    "Median value (× $100,000)": "القيمة الوسيطة (× 100,000 دولار)",
+    "Median income": "الدخل الوسيط",
+    "House age": "عمر المنزل",
+    "Average rooms": "متوسط عدد الغرف",
+    "California housing observations": "سجلات الإسكان في كاليفورنيا",
+    "Value<br>(× $100k)": "القيمة<br>(× 100 ألف دولار)",
+    "Each marker represents a California census block group in the original dataset. The map displays a reproducible sample when the filtered dataset contains more locations than the selected limit. Values are historical dataset targets, not live listings.": "تمثل كل علامة مجموعة سكنية إحصائية في كاليفورنيا ضمن مجموعة البيانات الأصلية. عند زيادة المواقع عن الحد المحدد، تعرض الخريطة عينة ثابتة قابلة لإعادة التكرار. القيم تاريخية ومن مجموعة البيانات وليست عروضًا عقارية مباشرة.",
+    "PREDICTION STUDIO": "استوديو التوقعات",
+    "Estimate a property's market value.": "قدّر القيمة السوقية للعقار.",
+    "Adjust the property and neighborhood characteristics, then generate an estimate using the project's trained Random Forest model.": "عدّل خصائص العقار والمنطقة المحيطة، ثم احصل على تقدير باستخدام نموذج الغابة العشوائية المدرّب في المشروع.",
+    "Property characteristics": "خصائص العقار",
+    "Values are initialized to dataset medians. Change any input to explore a different scenario.": "تم ضبط القيم مبدئيًا على وسيط مجموعة البيانات. غيّر أي قيمة لتجربة سيناريو مختلف.",
+    "Median income in the block group (in tens of thousands of USD).": "متوسط الدخل في المنطقة السكنية (بعشرات آلاف الدولارات).",
+    "Median house age in years.": "العمر الوسيط للمنازل بالسنوات.",
+    "Average number of rooms per household.": "متوسط عدد الغرف لكل أسرة.",
+    "Average number of bedrooms per household.": "متوسط عدد غرف النوم لكل أسرة.",
+    "Block-group population.": "عدد السكان في المنطقة السكنية.",
+    "Average household occupancy.": "متوسط عدد الأفراد في الأسرة.",
+    "Geographic latitude.": "خط العرض الجغرافي.",
+    "Geographic longitude.": "خط الطول الجغرافي.",
+    "Calculate estimated value": "احسب القيمة التقديرية",
+    "Estimated median house value": "القيمة الوسيطة التقديرية للمنزل",
+    "Model output: ": "ناتج النموذج: ",
+    "This is a model estimate based on historical dataset patterns, not a formal appraisal or a live property quote.": "هذا تقدير ناتج عن نموذج يعتمد على أنماط بيانات تاريخية، وليس تقييمًا رسميًا أو سعرًا مباشرًا لعقار معروض للبيع.",
+    "Note: the dataset target is expressed in units of $100,000. The displayed dollar amount converts that unit.": "ملاحظة: القيمة المستهدفة في مجموعة البيانات بوحدات 100,000 دولار، ويحوّل المبلغ المعروض هذه الوحدة إلى دولارات.",
+    "MODEL BENCHMARK": "مقارنة النماذج",
+    "Which model predicts better?": "أي نموذج يقدم تنبؤات أفضل؟",
+    "Compare four regression algorithms using the same held-out test set and evaluation metrics.": "قارن بين أربع خوارزميات انحدار باستخدام مجموعة الاختبار نفسها ومقاييس التقييم نفسها.",
+    "Best R²": "أفضل معامل تحديد R²",
+    "Lowest MAE": "أقل متوسط خطأ مطلق",
+    "Lower is better": "القيمة الأقل أفضل",
+    "Lowest RMSE": "أقل جذر لمتوسط مربع الخطأ",
+    "Performance comparison": "مقارنة الأداء",
+    "Metric to visualize": "مقياس الأداء المراد عرضه",
+    "Inspect predictions from": "افحص تنبؤات النموذج",
+    ": actual vs predicted (first 250 test records)": ": القيم الفعلية مقابل المتوقعة (أول 250 سجلًا من الاختبار)",
+    "Ideal prediction": "التنبؤ المثالي",
+    "R² closer to 1 is better. MAE, MSE, and RMSE are error measures; lower values are better.": "كلما اقترب R² من 1 كان أفضل. أما MAE وMSE وRMSE فهي مقاييس للخطأ، والقيم الأقل أفضل.",
+    "UNSUPERVISED LEARNING": "التعلم غير الخاضع للإشراف",
+    "Discover groups in the housing data.": "اكتشف المجموعات داخل بيانات الإسكان.",
+    "Compare KMeans and Agglomerative clustering, then inspect how the resulting groups differ in house values.": "قارن بين التجميع باستخدام KMeans والتجميع الهرمي، ثم افحص اختلاف قيم المنازل بين المجموعات الناتجة.",
+    "KMeans silhouette": "معامل Silhouette لـ KMeans",
+    "Agglomerative silhouette": "معامل Silhouette للتجميع الهرمي",
+    "Higher generally indicates clearer separation": "القيمة الأعلى تشير عادةً إلى فصل أوضح بين المجموعات",
+    "Computed on a fixed 3,000-row sample": "تم حسابه على عينة ثابتة من 3,000 صف",
+    "Clustering quality": "جودة التجميع",
+    "Cluster summary": "ملخص المجموعات",
+    "KMeans": "خوارزمية KMeans",
+    "Agglomerative": "التجميع الهرمي",
+    "KMeans: average target value by cluster": "KMeans: متوسط القيمة المستهدفة لكل مجموعة",
+    "The clustering models use standardized input features. Agglomerative clustering is evaluated on the same reproducible sample used in the project.": "تستخدم نماذج التجميع خصائص مدخلة موحّدة القياس. وتم تقييم التجميع الهرمي على العينة القابلة لإعادة التكرار نفسها المستخدمة في المشروع.",
+    "MODEL EXPLAINABILITY": "قابلية تفسير النماذج",
+    "See what drives the estimate.": "اكتشف العوامل المؤثرة في التقدير.",
+    "Review the Random Forest feature-importance ranking and the classification model benchmark.": "راجع ترتيب أهمية الخصائص في نموذج الغابة العشوائية وقارن أداء نماذج التصنيف.",
+    "What matters most to the regression model?": "ما أكثر العوامل تأثيرًا في نموذج الانحدار؟",
+    "Feature importance describes how much a feature contributes to splits in this Random Forest model. It does not prove causation.": "توضح أهمية الخاصية مدى مساهمتها في قرارات التقسيم داخل نموذج الغابة العشوائية، لكنها لا تثبت وجود علاقة سببية.",
+    "Classification benchmark": "مقارنة نماذج التصنيف",
+    "The target is divided into Low, Medium, and High groups using the training-set 33rd and 66th percentiles.": "تم تقسيم القيمة المستهدفة إلى فئات منخفضة ومتوسطة ومرتفعة باستخدام المئينين 33 و66 من بيانات التدريب.",
+    "Classification metric": "مقياس التصنيف",
+    "PROJECT NOTES": "ملاحظات المشروع",
+    "From notebook to an interactive product.": "من دفتر التجارب إلى تطبيق تفاعلي.",
+    "A production-style Streamlit interface built around the workflow in the supplied California Housing notebook.": "واجهة تفاعلية باستخدام Streamlit مبنية حول خطوات العمل في دفتر مشروع الإسكان في كاليفورنيا.",
+    "Project workflow": "مراحل تنفيذ المشروع",
+    "01 · Data understanding": "01 · فهم البيانات",
+    "Load the California Housing dataset, inspect its structure, summary statistics, duplicates, and missing values.": "تحميل مجموعة بيانات الإسكان في كاليفورنيا وفحص بنيتها والإحصاءات الوصفية والتكرارات والقيم المفقودة.",
+    "02 · Preprocessing": "02 · المعالجة المسبقة",
+    "Split the data, then cap selected outliers with IQR limits calculated only from the training set.": "تقسيم البيانات ثم معالجة القيم المتطرفة المختارة باستخدام حدود IQR المحسوبة من بيانات التدريب فقط.",
+    "03 · Regression": "03 · الانحدار",
+    "Train Linear Regression, Decision Tree, Random Forest, and an SVR pipeline with feature scaling.": "تدريب نماذج الانحدار الخطي وشجرة القرار والغابة العشوائية ونموذج SVR مع توحيد قياس الخصائص.",
+    "04 · Classification": "04 · التصنيف",
+    "Create Low / Medium / High target groups and compare Logistic Regression, KNN, and Random Forest.": "إنشاء فئات منخفضة ومتوسطة ومرتفعة للقيمة المستهدفة ومقارنة الانحدار اللوجستي وKNN والغابة العشوائية.",
+    "05 · Clustering": "05 · التجميع",
+    "Standardize the features and compare KMeans with Agglomerative clustering.": "توحيد قياس الخصائص ومقارنة KMeans بالتجميع الهرمي.",
+    "06 · Model interpretation": "06 · تفسير النموذج",
+    "Rank Random Forest feature importance and expose the results through interactive charts.": "ترتيب أهمية الخصائص في الغابة العشوائية وعرض النتائج من خلال رسوم بيانية تفاعلية.",
+    "Important interpretation notes": "ملاحظات مهمة لتفسير النتائج",
+    "The target column MedHouseVal is measured in units of $100,000. The prediction screen converts the model output into a dollar-formatted estimate.": "يُقاس العمود المستهدف MedHouseVal بوحدات 100,000 دولار. وتحول شاشة التوقع ناتج النموذج إلى قيمة معروضة بالدولار.",
+    "This is an educational machine-learning project. Its estimates are based on an older public dataset and should not be used as current real-estate valuations.": "هذا مشروع تعليمي لتعلم الآلة. وتعتمد تقديراته على مجموعة بيانات عامة قديمة، لذلك لا ينبغي استخدامها كتقييمات عقارية حالية.",
+    "**Data source:** California Housing dataset distributed through scikit-learn.  \n**Core stack:** Python · pandas · NumPy · scikit-learn · Plotly · Streamlit.": "**مصدر البيانات:** مجموعة بيانات California Housing المتاحة عبر scikit-learn.  \n**التقنيات الأساسية:** Python · pandas · NumPy · scikit-learn · Plotly · Streamlit.",
+    "Download regression results (CSV)": "تنزيل نتائج الانحدار (CSV)",
+    "Download classification results (CSV)": "تنزيل نتائج التصنيف (CSV)",
+    "CaliHome Analytics · Educational machine-learning project · California Housing dataset": "CaliHome Analytics · مشروع تعليمي لتعلم الآلة · مجموعة بيانات الإسكان في كاليفورنيا",
+    "Linear Regression": "الانحدار الخطي",
+    "Decision Tree": "شجرة القرار",
+    "Random Forest": "الغابة العشوائية",
+    "Logistic Regression": "الانحدار اللوجستي",
+    "Silhouette Score": "معامل Silhouette",
+    "Average_House_Price": "متوسط سعر المنزل",
+    "Median_House_Price": "السعر الوسيط للمنزل",
+    "Min_House_Price": "أقل سعر للمنزل",
+    "Max_House_Price": "أعلى سعر للمنزل",
+    "Number_of_Houses": "عدد المنازل",
+    "Cluster": "المجموعة",
+    "Feature": "الخاصية",
+    "Importance": "الأهمية",
+    "Model": "النموذج",
+    "Accuracy": "الدقة",
+    "Precision": "الإحكام",
+    "Recall": "الاستدعاء",
+    "F1-Score": "مقياس F1",
+    "R² Score": "معامل التحديد R²",
+    "MAE": "متوسط الخطأ المطلق MAE",
+    "MSE": "متوسط مربع الخطأ MSE",
+    "RMSE": "جذر متوسط مربع الخطأ RMSE",
+    "Actual": "القيمة الفعلية",
+    "Predicted": "القيمة المتوقعة",
+    "MedInc": "الدخل الوسيط",
+    "HouseAge": "عمر المنزل",
+    "AveRooms": "متوسط عدد الغرف",
+    "AveBedrms": "متوسط عدد غرف النوم",
+    "Population": "عدد السكان",
+    "AveOccup": "متوسط الإشغال",
+    "Latitude": "خط العرض",
+    "Longitude": "خط الطول",
+    "MedHouseVal": "القيمة الوسيطة للمنازل",
+    "Low": "منخفض",
+    "Medium": "متوسط",
+    "High": "مرتفع",
+    "Value": "القيمة",
+    "Rows": "الصفوف",
+    "Columns": "الأعمدة",
+}
+
+def _tr_text(value):
+    if not IS_ARABIC or not isinstance(value, str):
+        return value
+    result = value
+    for english in sorted(_TRANSLATIONS, key=len, reverse=True):
+        arabic = _TRANSLATIONS[english]
+        pattern = r"(?<![A-Za-z0-9_])" + re.escape(english) + r"(?![A-Za-z0-9_])"
+        result = re.sub(pattern, arabic, result, flags=re.IGNORECASE)
+    return result
+
+def _translated_frame(frame):
+    translated = frame.copy()
+    translated.columns = [_tr_text(str(col)) for col in translated.columns]
+    for column in translated.columns:
+        if pd.api.types.is_object_dtype(translated[column]) or pd.api.types.is_string_dtype(translated[column]):
+            translated[column] = translated[column].map(
+                lambda item: _tr_text(item) if isinstance(item, str) else item
+            )
+    return translated
+
+def _install_arabic_wrappers():
+    if not IS_ARABIC:
+        return
+
+    for method_name in (
+        "markdown", "caption", "info", "warning", "error", "success",
+        "button", "download_button", "slider", "number_input"
+    ):
+        original_method = getattr(st, method_name)
+        def make_text_wrapper(original):
+            def wrapped(text, *args, **kwargs):
+                text = _tr_text(text)
+                if isinstance(kwargs.get("help"), str):
+                    kwargs["help"] = _tr_text(kwargs["help"])
+                return original(text, *args, **kwargs)
+            return wrapped
+        setattr(st, method_name, make_text_wrapper(original_method))
+
+    for method_name in ("radio", "selectbox", "segmented_control"):
+        original_method = getattr(st, method_name)
+        def make_choice_wrapper(original):
+            def wrapped(label, options, *args, **kwargs):
+                original_options = list(options)
+                display_options = [_tr_text(str(option)) for option in original_options]
+                selected = original(_tr_text(label), display_options, *args, **kwargs)
+                try:
+                    return original_options[display_options.index(selected)]
+                except ValueError:
+                    return selected
+            return wrapped
+        setattr(st, method_name, make_choice_wrapper(original_method))
+
+    original_dataframe = st.dataframe
+    def translated_dataframe(data, *args, **kwargs):
+        if isinstance(data, pd.DataFrame):
+            data = _translated_frame(data)
+        elif hasattr(data, "data") and isinstance(data.data, pd.DataFrame):
+            data.data = _translated_frame(data.data)
+        return original_dataframe(data, *args, **kwargs)
+    st.dataframe = translated_dataframe
+
+    original_plotly_chart = st.plotly_chart
+    def translated_plotly_chart(figure, *args, **kwargs):
+        try:
+            if getattr(figure.layout, "title", None) and isinstance(figure.layout.title.text, str):
+                figure.layout.title.text = _tr_text(figure.layout.title.text)
+            for axis_name in ("xaxis", "yaxis", "xaxis2", "yaxis2"):
+                axis = getattr(figure.layout, axis_name, None)
+                if axis and axis.title and isinstance(axis.title.text, str):
+                    axis.title.text = _tr_text(axis.title.text)
+            if figure.layout.legend and figure.layout.legend.title:
+                if isinstance(figure.layout.legend.title.text, str):
+                    figure.layout.legend.title.text = _tr_text(figure.layout.legend.title.text)
+            if figure.layout.coloraxis and figure.layout.coloraxis.colorbar.title:
+                if isinstance(figure.layout.coloraxis.colorbar.title.text, str):
+                    figure.layout.coloraxis.colorbar.title.text = _tr_text(figure.layout.coloraxis.colorbar.title.text)
+            for trace in figure.data:
+                if isinstance(getattr(trace, "name", None), str):
+                    trace.name = _tr_text(trace.name)
+                if isinstance(getattr(trace, "hovertemplate", None), str):
+                    trace.hovertemplate = _tr_text(trace.hovertemplate)
+        except Exception:
+            pass
+        return original_plotly_chart(figure, *args, **kwargs)
+    st.plotly_chart = translated_plotly_chart
+
+# Sidebar language selector is intentionally displayed before installing wrappers.
+IS_ARABIC = False
+with st.sidebar:
+    _language_choice = st.selectbox(
+        "Language / اللغة",
+        ["English", "العربية"],
+        index=0,
+        key="calihome_language",
+    )
+    IS_ARABIC = _language_choice == "العربية"
+    if IS_ARABIC:
+        st.markdown(
+            """
+            <style>
+            .stApp, .main .block-container { direction: rtl; }
+            .main .block-container, .main .block-container .stMarkdown,
+            .main .block-container label, .main .block-container .stCaption,
+            [data-testid="stSidebar"] { text-align: right; direction: rtl; }
+            [data-testid="stSidebar"] [data-testid="stRadio"] label {
+                direction: rtl; flex-direction: row-reverse; text-align: right;
+            }
+            [data-testid="stSidebar"] [data-testid="stSelectbox"] label,
+            [data-testid="stSidebar"] [data-testid="stRadio"] > label {
+                text-align: right; direction: rtl;
+            }
+            .hero, .section-title, .section-sub, .metric-card,
+            .metric-label, .metric-value, .metric-note, .panel {
+                direction: rtl; text-align: right;
+            }
+            div[data-testid="stDataFrame"] { direction: rtl; }
+            </style>
+            """,
+            unsafe_allow_html=True,
+        )
+    _install_arabic_wrappers()
+
+
 # ------------------------------------------------------------
 # Sidebar navigation
 # ------------------------------------------------------------
