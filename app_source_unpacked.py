@@ -66,135 +66,136 @@ html, body, [class*="css"] {font-family:'DM Sans','Manrope',sans-serif;}
   border-radius:24px;
   box-shadow:0 20px 60px rgba(0,0,0,.16);
 }
-.section-title {color:#F0F7FC !important;}
-.section-sub {color:#BDD0DF !important;}
-.small-note {color:#B6C9D9 !important;}
-@media (max-width:768px) {
-  .block-container {
-    padding-left:1rem; padding-right:1rem;
-    border-radius:0; border-left:0; border-right:0;
-  }
-}
-@media (prefers-reduced-motion:reduce) {
-  .stApp {background-attachment:scroll,scroll;}
-}
-[data-testid="stSidebar"] {background:#10243D;}
-[data-testid="stSidebar"] * {color:#EAF1FC !important;}
-[data-testid="stSidebar"] [data-testid="stRadio"] label {padding:8px 10px; border-radius:9px;}
-[data-testid="stSidebar"] [data-testid="stRadio"] label:hover {background:#1B385B;}
-.hero {
-  position:relative; isolation:isolate; overflow:hidden;
-  background:linear-gradient(115deg,#0D2038 0%,#16456E 54%,#17859A 100%);
-  border:1px solid rgba(255,255,255,.16);
-  border-radius:24px; padding:34px 36px; color:white;
-  box-shadow:0 20px 48px rgba(16,36,61,.19), inset 0 1px 0 rgba(255,255,255,.12);
-  margin-bottom:22px;
-}
-.hero:before {
-  content:""; position:absolute; z-index:-1; width:520px; height:520px;
-  right:-120px; top:-290px; border-radius:50%; pointer-events:none;
-  background:radial-gradient(circle,rgba(68,211,220,.23) 0%,rgba(68,211,220,.08) 38%,transparent 70%);
-  animation:calihome-glow 11s ease-in-out infinite alternate;
-}
-.hero:after {
-  content:""; position:absolute; z-index:-1; width:300px; height:300px;
-  border:1px solid rgba(255,255,255,.15); border-radius:50%;
-  right:-52px; top:-150px; pointer-events:none;
-  box-shadow:0 0 0 24px rgba(255,255,255,.035),0 0 0 52px rgba(255,255,255,.025),
-             0 0 0 82px rgba(255,255,255,.018);
-}
-.hero-kicker {
-  position:relative; z-index:1; display:inline-flex; align-items:center;
-  gap:8px; padding:7px 12px; border-radius:999px;
-  border:1px solid rgba(158,220,228,.28); background:rgba(8,28,49,.26);
-  font-size:10px; letter-spacing:2px; text-transform:uppercase;
-  color:#A8E8EC; font-weight:800;
-}
-.hero-kicker:before {content:"✦"; color:#6DE0E4; font-size:12px;}
-.hero h1 {
-  position:relative; z-index:1; font-family:'Manrope',sans-serif;
-  font-size:clamp(28px,3vw,41px); line-height:1.14; letter-spacing:-.7px;
-  margin:14px 0 11px; color:#fff; max-width:950px;
-}
-.hero p {
-  position:relative; z-index:1; color:#D7E9F5; font-size:14px;
-  line-height:1.75; margin:0; max-width:780px;
-}
-@keyframes calihome-glow {
-  from {transform:translate3d(-12px,8px,0) scale(.92); opacity:.72;}
-  to {transform:translate3d(12px,-4px,0) scale(1.08); opacity:1;}
-}
 .section-title {
   display:flex; align-items:center; gap:11px;
   font-family:'Manrope',sans-serif; font-weight:800; font-size:22px;
-  color:#14243A; margin:22px 0 5px;
+  color:#EFF8FF; margin:22px 0 5px;
 }
 .section-title:before {
   content:""; width:5px; height:23px; flex:0 0 5px; border-radius:9px;
-  background:linear-gradient(180deg,#2864DC,#27B6C5);
-  box-shadow:0 3px 10px rgba(39,169,185,.24);
+  background:linear-gradient(180deg,#3B82F6,#36D4D5);
+  box-shadow:0 3px 14px rgba(39,182,197,.35);
 }
-.section-sub {color:#718096; font-size:13px; line-height:1.6; margin-bottom:16px;}
+.section-sub {color:#B9CEDF; font-size:13px; line-height:1.6; margin-bottom:16px;}
+
+/* One shared glass surface language for every CaliHome information card. */
+.metric-card,.panel,.model-spotlight,
+[data-testid="stVerticalBlockBorderWrapper"] {
+  position:relative;
+  background:linear-gradient(145deg,rgba(12,43,70,.86) 0%,rgba(6,27,49,.88) 100%) !important;
+  border:1px solid rgba(105,205,224,.25) !important;
+  border-radius:18px !important;
+  box-shadow:0 12px 32px rgba(0,8,22,.22),inset 0 1px 0 rgba(210,243,255,.045) !important;
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  color:#EAF4FC !important;
+}
 .metric-card {
-  position:relative; isolation:isolate; overflow:hidden;
-  background:linear-gradient(145deg,#FFFFFF 0%,#F9FCFF 100%);
-  border:1px solid #E2EAF3; border-radius:18px; padding:19px 20px;
-  box-shadow:0 7px 22px rgba(25,48,78,.055); min-height:120px;
+  isolation:isolate; overflow:hidden;
+  padding:19px 20px; min-height:120px;
   transition:transform .24s ease,box-shadow .24s ease,border-color .24s ease;
 }
 .metric-card:before {
   content:""; position:absolute; top:0; left:18px; right:18px; height:3px;
   border-radius:0 0 6px 6px;
-  background:linear-gradient(90deg,#2864DC,#27B6C5,#7BD5D3);
-  opacity:.9;
+  background:linear-gradient(90deg,#3B82F6,#27B6C5,#7BE5DF);
+  opacity:.95;
 }
 .metric-card:after {
-  content:""; position:absolute; z-index:-1; width:120px; height:120px;
-  right:-64px; bottom:-76px; border-radius:50%;
-  background:radial-gradient(circle,rgba(39,182,197,.10),transparent 70%);
+  content:""; position:absolute; z-index:-1; width:140px; height:140px;
+  right:-72px; bottom:-90px; border-radius:50%;
+  background:radial-gradient(circle,rgba(39,182,197,.20),transparent 70%);
 }
 .metric-label {
-  position:relative; z-index:1; color:#718096; font-size:10px;
+  position:relative; z-index:1; color:#AFC8DA; font-size:10px;
   font-weight:800; text-transform:uppercase; letter-spacing:1.1px; line-height:1.45;
 }
 .metric-value {
   position:relative; z-index:1; font-family:'Manrope',sans-serif;
-  color:#14243A; font-weight:800; font-size:27px; line-height:1.2; margin-top:9px;
+  color:#F5FAFF; font-weight:800; font-size:27px; line-height:1.2; margin-top:9px;
 }
-.metric-note {position:relative; z-index:1; font-size:11px; color:#8795A8; margin-top:5px;}
+.metric-note {position:relative; z-index:1; font-size:11px; color:#B3C9DA; margin-top:5px;}
 .panel {
-  position:relative; background:#fff; border:1px solid #E5EBF3;
-  border-radius:17px; padding:18px 20px;
-  box-shadow:0 6px 20px rgba(25,48,78,.045); margin-bottom:14px;
+  padding:18px 20px; margin-bottom:14px;
   transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
-}
-@media (hover:hover) and (pointer:fine) {
-  .metric-card:hover,.panel:hover {
-    transform:translateY(-4px);
-    border-color:#B8D9E8;
-    box-shadow:0 15px 30px rgba(25,72,100,.12);
-  }
 }
 .model-spotlight {
   display:flex; align-items:center; justify-content:space-between; gap:18px;
-  padding:16px 19px; margin:2px 0 24px; border-radius:18px;
-  border:1px solid #CFE5EE;
-  background:linear-gradient(105deg,#FFFFFF 0%,#F0F8FC 58%,#E9F7F7 100%);
-  box-shadow:0 8px 22px rgba(28,89,112,.065);
+  padding:16px 19px; margin:2px 0 24px;
+  background:linear-gradient(105deg,rgba(8,45,69,.92) 0%,rgba(8,52,69,.88) 58%,rgba(9,69,79,.82) 100%) !important;
+  border-color:rgba(75,211,212,.38) !important;
 }
 .spotlight-main {display:flex; align-items:center; gap:14px; min-width:0;}
 .spotlight-icon {
   display:grid; place-items:center; flex:0 0 44px; width:44px; height:44px;
   border-radius:14px; color:#fff; font-size:19px;
   background:linear-gradient(140deg,#2864DC,#27B6C5);
-  box-shadow:0 7px 16px rgba(40,100,220,.19);
+  box-shadow:0 7px 20px rgba(40,160,220,.24);
 }
-.spotlight-kicker {font-size:9px; font-weight:800; letter-spacing:1.6px; color:#21869A; text-transform:uppercase;}
-.spotlight-title {font-family:'Manrope',sans-serif; font-size:15px; font-weight:800; color:#14243A; margin:3px 0;}
-.spotlight-meta {font-size:11px; color:#74869A;}
+.spotlight-kicker {font-size:9px; font-weight:800; letter-spacing:1.6px; color:#68D9DE; text-transform:uppercase;}
+.spotlight-title {font-family:'Manrope',sans-serif; font-size:15px; font-weight:800; color:#F2FAFF; margin:3px 0;}
+.spotlight-meta {font-size:11px; color:#B7D0E0;}
 .spotlight-badge {
   white-space:nowrap; border-radius:999px; padding:7px 11px;
-  background:#DDF3F1; color:#167C78; font-size:9px; font-weight:800; letter-spacing:.8px;
+  background:rgba(43,190,183,.16); border:1px solid rgba(83,223,209,.28);
+  color:#8FE6DE; font-size:9px; font-weight:800; letter-spacing:.8px;
+}
+
+/* Streamlit's native bordered blocks, data tables, alerts and chart areas. */
+[data-testid="stDataFrame"],[data-testid="stTable"],
+[data-testid="stPlotlyChart"],[data-testid="stAlert"],
+[data-testid="stExpander"],[data-testid="stTabs"] {
+  background:rgba(7,29,51,.72) !important;
+  border:1px solid rgba(105,205,224,.20) !important;
+  border-radius:16px !important;
+  color:#EAF4FC !important;
+}
+[data-testid="stDataFrame"] {overflow:hidden;}
+[data-testid="stDataFrame"] * {border-color:rgba(105,205,224,.16) !important;}
+[data-testid="stPlotlyChart"] {padding:6px;}
+[data-testid="stAlert"] {border-radius:14px !important;}
+[data-testid="stExpander"] summary,[data-testid="stTabs"] button {color:#DCECF8 !important;}
+
+/* Dark, translucent controls to avoid bright white rectangles between sections. */
+[data-testid="stTextInput"] input,
+[data-testid="stNumberInput"] input,
+[data-testid="stDateInput"] input,
+[data-testid="stSelectbox"] > div > div,
+[data-testid="stMultiSelect"] > div > div,
+[data-testid="stTextArea"] textarea {
+  background:rgba(8,34,58,.88) !important;
+  border-color:rgba(105,205,224,.30) !important;
+  color:#F0F8FF !important;
+}
+[data-testid="stTextInput"] input::placeholder,
+[data-testid="stNumberInput"] input::placeholder,
+[data-testid="stTextArea"] textarea::placeholder {color:#98B3C8 !important;}
+[data-baseweb="popover"],[data-baseweb="menu"],[role="listbox"] {
+  background:#0B2A47 !important;
+  border:1px solid rgba(105,205,224,.25) !important;
+}
+[data-baseweb="menu"] *,[role="option"] {color:#EAF4FC !important;}
+[data-testid="stRadio"] label,[data-testid="stCheckbox"] label {color:#D9E9F5 !important;}
+
+/* Consistent light text for content placed inside glass panels. */
+.panel h1,.panel h2,.panel h3,.panel h4,.panel strong,.panel b {color:#EFF8FF !important;}
+.panel p,.panel li,.panel span {color:#B9CEDF;}
+.small-note {color:#AFC5D7 !important;}
+div[data-testid="stDataFrame"] {border-radius:14px !important;}
+.stButton>button {
+  background:linear-gradient(100deg,#2864DC,#27B6C5); color:white; border:1px solid rgba(130,226,238,.24);
+  border-radius:10px; padding:10px 20px; font-weight:700; transition:all .2s ease;
+}
+.stButton>button:hover {transform:translateY(-1px); box-shadow:0 7px 22px rgba(40,160,220,.28); color:white;}
+hr {border-color:rgba(105,205,224,.20);}
+footer {visibility:hidden;}
+@media (hover:hover) and (pointer:fine) {
+  .metric-card:hover,.panel:hover,.model-spotlight:hover,
+  [data-testid="stVerticalBlockBorderWrapper"]:hover {
+    transform:translateY(-3px);
+    border-color:rgba(105,224,232,.48) !important;
+    box-shadow:0 18px 38px rgba(0,8,22,.32),0 0 0 1px rgba(69,207,219,.10) !important;
+  }
 }
 @media (max-width:640px) {
   .hero {padding:25px 21px; border-radius:18px;}
@@ -203,10 +204,9 @@ html, body, [class*="css"] {font-family:'DM Sans','Manrope',sans-serif;}
   .spotlight-title {font-size:14px;}
   .spotlight-badge {white-space:normal;}
 }
-
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion:reduce) {
   .hero:before {animation:none !important;}
-  .metric-card,.panel {transition:none !important;}
+  .metric-card,.panel,.model-spotlight {transition:none !important;}
 }
 div[data-testid="stDataFrame"] {border:1px solid #E5EBF3; border-radius:12px; overflow:hidden;}
 .stButton>button {background:linear-gradient(100deg,#2864DC,#27A9B9); color:white; border:0; border-radius:10px;
@@ -502,8 +502,9 @@ if page == "Overview":
     with left:
         fig = px.histogram(df, x=TARGET, nbins=45, title="House value distribution",
                            color_discrete_sequence=[PALETTE[0]])
-        fig.update_layout(template="plotly_white", height=340, xaxis_title="Median value (× $100,000)",
+        fig.update_layout(template="plotly_dark", height=340, xaxis_title="Median value (× $100,000)",
                           yaxis_title="Number of records", margin=dict(l=10,r=10,t=55,b=10))
+        fig.update_layout(template="plotly_dark", paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)", font=dict(color="#EAF4FC"))
         st.plotly_chart(fig, use_container_width=True)
     with right:
         sample = df.sample(min(5000, len(df)), random_state=42)
@@ -511,7 +512,8 @@ if page == "Overview":
                          color_continuous_scale="Viridis", opacity=.65,
                          title="Where the observations are located",
                          hover_data=["MedInc", "HouseAge"])
-        fig.update_layout(template="plotly_white", height=340, margin=dict(l=10,r=10,t=55,b=10))
+        fig.update_layout(template="plotly_dark", height=340, margin=dict(l=10,r=10,t=55,b=10))
+        fig.update_layout(template="plotly_dark", paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)", font=dict(color="#EAF4FC"))
         st.plotly_chart(fig, use_container_width=True)
     section("What this workspace contains")
     cards = st.columns(3)
@@ -523,7 +525,7 @@ if page == "Overview":
     for col, (num, title, desc) in zip(cards, items):
         with col:
             st.markdown(f'<div class="panel"><div class="hero-kicker" style="color:#27A9B9">{num}</div>'
-                        f'<h3 style="margin:8px 0;color:#14243A">{title}</h3>'
+                        f'<h3 style="margin:8px 0;color:#EFF8FF">{title}</h3>'
                         f'<p style="font-size:13px;color:#718096">{desc}</p></div>', unsafe_allow_html=True)
 
 elif page == "Explore Data":
@@ -540,20 +542,23 @@ elif page == "Explore Data":
     chosen = st.selectbox("Choose a variable", FEATURES + [TARGET], index=0)
     fig = px.histogram(df, x=chosen, nbins=50, marginal="box",
                        color_discrete_sequence=[PALETTE[1]])
-    fig.update_layout(template="plotly_white", height=390, margin=dict(l=10,r=10,t=25,b=10))
+    fig.update_layout(template="plotly_dark", height=390, margin=dict(l=10,r=10,t=25,b=10))
+    fig.update_layout(template="plotly_dark", paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)", font=dict(color="#EAF4FC"))
     st.plotly_chart(fig, use_container_width=True)
     section("Correlation map")
     corr = df.corr(numeric_only=True)
     fig = px.imshow(corr, text_auto=".2f", color_continuous_scale="RdBu_r",
                     zmin=-1, zmax=1, aspect="auto")
-    fig.update_layout(height=550, template="plotly_white")
+    fig.update_layout(height=550, template="plotly_dark")
+    fig.update_layout(template="plotly_dark", paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)", font=dict(color="#EAF4FC"))
     st.plotly_chart(fig, use_container_width=True)
     section("Geographic value map")
     sample = df.sample(min(6000, len(df)), random_state=42)
     fig = px.scatter(sample, x="Longitude", y="Latitude", color=TARGET,
                      color_continuous_scale="Turbo", opacity=.65,
                      hover_data=["MedInc", "HouseAge", "AveRooms"])
-    fig.update_layout(template="plotly_white", height=520)
+    fig.update_layout(template="plotly_dark", height=520)
+    fig.update_layout(template="plotly_dark", paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)", font=dict(color="#EAF4FC"))
     st.plotly_chart(fig, use_container_width=True)
 
 elif page == "Market Map":
@@ -632,10 +637,11 @@ elif page == "Market Map":
             height=620,
         )
         fig.update_layout(
-            template="plotly_white",
+            template="plotly_dark",
             margin=dict(l=8, r=8, t=54, b=8),
             coloraxis_colorbar=dict(title="Value<br>(× $100k)"),
         )
+        fig.update_layout(template="plotly_dark", paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)", font=dict(color="#EAF4FC"))
         st.plotly_chart(fig, use_container_width=True, config={"scrollZoom": True})
 
         st.caption(
@@ -706,8 +712,9 @@ elif page == "Regression Lab":
     chart_df = display.sort_values(metric_name, ascending=ascending)
     fig = px.bar(chart_df, x="Model", y=metric_name, color="Model",
                  color_discrete_sequence=PALETTE, text_auto=".3f")
-    fig.update_layout(template="plotly_white", showlegend=False, height=390,
+    fig.update_layout(template="plotly_dark", showlegend=False, height=390,
                       margin=dict(l=10,r=10,t=25,b=10))
+    fig.update_layout(template="plotly_dark", paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)", font=dict(color="#EAF4FC"))
     st.plotly_chart(fig, use_container_width=True)
     selected = st.selectbox("Inspect predictions from", list(bundle["reg_models"].keys()))
     preds = bundle["reg_predictions"][selected]
@@ -720,7 +727,8 @@ elif page == "Regression Lab":
     maxv = max(comparison.max())
     fig.add_trace(go.Scatter(x=[minv,maxv], y=[minv,maxv], mode="lines",
                              name="Ideal prediction", line=dict(dash="dash", color="#E4778A")))
-    fig.update_layout(template="plotly_white", height=430)
+    fig.update_layout(template="plotly_dark", height=430)
+    fig.update_layout(template="plotly_dark", paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)", font=dict(color="#EAF4FC"))
     st.plotly_chart(fig, use_container_width=True)
     st.caption("R² closer to 1 is better. MAE, MSE, and RMSE are error measures; lower values are better.")
 
@@ -734,7 +742,8 @@ elif page == "Market Segments":
     section("Clustering quality")
     fig = px.bar(results, x="Model", y="Silhouette Score", color="Model",
                  color_discrete_sequence=PALETTE, text_auto=".4f")
-    fig.update_layout(template="plotly_white", showlegend=False, height=350)
+    fig.update_layout(template="plotly_dark", showlegend=False, height=350)
+    fig.update_layout(template="plotly_dark", paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)", font=dict(color="#EAF4FC"))
     st.plotly_chart(fig, use_container_width=True)
     method = st.radio("Cluster summary", ["KMeans", "Agglomerative"], horizontal=True)
     summary = bundle["kmeans_analysis"] if method == "KMeans" else bundle["agg_analysis"]
@@ -745,7 +754,8 @@ elif page == "Market Segments":
     fig = px.bar(summary, x="Cluster", y="Average_House_Price",
                  color="Cluster", color_discrete_sequence=PALETTE,
                  title=f"{method}: average target value by cluster", text_auto=".3f")
-    fig.update_layout(template="plotly_white", showlegend=False, height=370)
+    fig.update_layout(template="plotly_dark", showlegend=False, height=370)
+    fig.update_layout(template="plotly_dark", paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)", font=dict(color="#EAF4FC"))
     st.plotly_chart(fig, use_container_width=True)
     st.caption("The clustering models use standardized input features. Agglomerative clustering is evaluated on the same reproducible sample used in the project.")
 
@@ -757,8 +767,9 @@ elif page == "Model Insights":
     fig = px.bar(importance.sort_values("Importance"), x="Importance", y="Feature",
                  orientation="h", color="Importance", color_continuous_scale="Blues",
                  text_auto=".3f")
-    fig.update_layout(template="plotly_white", height=420, coloraxis_showscale=False,
+    fig.update_layout(template="plotly_dark", height=420, coloraxis_showscale=False,
                       margin=dict(l=10,r=10,t=20,b=10))
+    fig.update_layout(template="plotly_dark", paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)", font=dict(color="#EAF4FC"))
     st.plotly_chart(fig, use_container_width=True)
     st.caption("Feature importance describes how much a feature contributes to splits in this Random Forest model. It does not prove causation.")
     section("Classification benchmark", "The target is divided into Low, Medium, and High groups using the training-set 33rd and 66th percentiles.")
@@ -769,7 +780,8 @@ elif page == "Model Insights":
     fig = px.bar(class_results.sort_values(metric_pick, ascending=False),
                  x="Model", y=metric_pick, color="Model",
                  color_discrete_sequence=PALETTE, text_auto=".3f")
-    fig.update_layout(template="plotly_white", showlegend=False, height=350)
+    fig.update_layout(template="plotly_dark", showlegend=False, height=350)
+    fig.update_layout(template="plotly_dark", paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)", font=dict(color="#EAF4FC"))
     st.plotly_chart(fig, use_container_width=True)
 
 else:
@@ -785,7 +797,7 @@ else:
         ("06 · Model interpretation", "Rank Random Forest feature importance and expose the results through interactive charts."),
     ]
     for title, desc in workflow:
-        st.markdown(f'<div class="panel"><b style="color:#2864DC">{title}</b><p style="margin:6px 0 0;color:#718096;font-size:13px">{desc}</p></div>',
+        st.markdown(f'<div class="panel"><b style="color:#69DCE2">{title}</b><p style="margin:6px 0 0;color:#B9CEDF;font-size:13px">{desc}</p></div>',
                     unsafe_allow_html=True)
     section("Important interpretation notes")
     st.info("The target column MedHouseVal is measured in units of $100,000. The prediction screen converts the model output into a dollar-formatted estimate.")
