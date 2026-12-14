@@ -1,14 +1,11 @@
 """Streamlit entry point for the uploaded, self-contained CaliHome app."""
 import ast
-import base64
-import gzip
 from pathlib import Path
 
 import streamlit as st
 
-# The app source is bundled as compressed text to keep the deployment self-contained.
-_payload = Path(__file__).with_name("app_source.py.gz.b64").read_text(encoding="utf-8").strip()
-_source = gzip.decompress(base64.b64decode(_payload)).decode("utf-8")
+# Load the editable application source, including the integrated Market Map page.
+_source = Path(__file__).with_name("app_source_unpacked.py").read_text(encoding="utf-8")
 
 # Shared interaction styling: sidebar active state + responsive hover cards.
 _CALIHOME_NAV_CSS = """
