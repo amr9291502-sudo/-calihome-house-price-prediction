@@ -421,7 +421,8 @@ elif page == "Market Map":
             opacity=0.72,
             zoom=3.4,
             center={"lat": 37.2, "lon": -119.7},
-            hover_data={
+            map_style="open-street-map",
+            hover_data={}
                 "Latitude": ":.3f",
                 "Longitude": ":.3f",
                 TARGET: ":.2f",
@@ -442,7 +443,6 @@ elif page == "Market Map":
         )
         fig.update_layout(
             template="plotly_white",
-            map_style="open-street-map",
             margin=dict(l=8, r=8, t=54, b=8),
             coloraxis_colorbar=dict(title="Value<br>(× $100k)"),
         )
