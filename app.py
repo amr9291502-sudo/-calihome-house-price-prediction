@@ -324,6 +324,43 @@ p, li { line-height: 1.62; }
   background: var(--ch-primary-soft);
 }
 
+/* Explicit disabled and validation states, including native Streamlit forms. */
+[data-testid="stTextInput"] input:disabled,
+[data-testid="stNumberInput"] input:disabled,
+[data-testid="stDateInput"] input:disabled,
+[data-testid="stTextArea"] textarea:disabled,
+[data-testid="stSelectbox"] [aria-disabled="true"],
+[data-testid="stMultiSelect"] [aria-disabled="true"] {
+  background: #F0EEF3 !important;
+  color: #92909A !important;
+  border-color: #E3E0E7 !important;
+  cursor: not-allowed;
+}
+[data-testid="stTextInput"] input[aria-invalid="true"],
+[data-testid="stNumberInput"] input[aria-invalid="true"],
+[data-testid="stTextArea"] textarea[aria-invalid="true"],
+[data-testid="stSelectbox"] [aria-invalid="true"] {
+  border-color: var(--ch-error) !important;
+  box-shadow: 0 0 0 3px rgba(217,75,88,.10) !important;
+}
+[data-testid="stForm"] {
+  border: 1px solid var(--ch-border);
+  border-radius: var(--ch-radius-panel);
+  padding: 16px;
+  background: var(--ch-surface);
+}
+[role="dialog"], [data-testid="stDialog"] > div {
+  border: 1px solid var(--ch-border);
+  border-radius: var(--ch-radius-panel);
+  box-shadow: 0 18px 48px rgba(24,18,36,.18);
+  overflow: hidden;
+}
+[data-testid="stTooltipContent"] {
+  border: 1px solid var(--ch-border);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(24,18,36,.14);
+  font-size: .82rem;
+}
 /* Buttons share height, radius, type scale and focus treatment. */
 .stButton > button,
 [data-testid="stFormSubmitButton"] > button,
