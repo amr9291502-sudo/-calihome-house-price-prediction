@@ -366,6 +366,7 @@ hr {border-color:var(--ch-border)!important;}
 </style>
 """, unsafe_allow_html=True)
 
+FEATURES = ['''
 if _css_anchor not in _source:
     raise RuntimeError("CaliHome style insertion point was not found.")
 _source = _source.replace(_css_anchor, _theme_css, 1)
@@ -428,7 +429,7 @@ st.sidebar.toggle(
 )
 
 with st.sidebar:
-    st.markdown("## ⌂ CaliHome")'''
+    st.markdown('<div class="ch-brand"><span class="ch-brand-mark">CH</span><span class="ch-brand-copy"><strong>CaliHome</strong><small>HOUSING INTELLIGENCE</small></span></div>', unsafe_allow_html=True)'''
 if _sidebar_anchor not in _source:
     raise RuntimeError("CaliHome sidebar insertion point was not found.")
 _source = _source.replace(_sidebar_anchor, _sidebar_replacement, 1)
