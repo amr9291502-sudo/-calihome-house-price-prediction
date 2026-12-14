@@ -434,6 +434,12 @@ st.sidebar.toggle(
     key="calihome_dark_mode",
     help="Switch the complete CaliHome interface between light and dark themes."
 )
+st.markdown(
+    '<div class="calihome-theme-marker" data-theme="' +
+    ("dark" if st.session_state.get("calihome_dark_mode", False) else "light") +
+    '"></div>',
+    unsafe_allow_html=True
+)
 
 with st.sidebar:
     st.markdown('<div class="ch-brand"><span class="ch-brand-mark">CH</span><span class="ch-brand-copy"><strong>CaliHome</strong><small>HOUSING INTELLIGENCE</small></span></div>', unsafe_allow_html=True)'''
@@ -442,12 +448,5 @@ if _sidebar_anchor not in _source:
 _source = _source.replace(_sidebar_anchor, _sidebar_replacement, 1)
 _source = _source.replace('template="plotly_white"', 'template=("plotly_dark" if st.session_state.get("calihome_dark_mode", False) else "plotly_white")')
 
-
-st.markdown(
-    '<div class="calihome-theme-marker" data-theme="' +
-    ("dark" if st.session_state.get("calihome_dark_mode", False) else "light") +
-    '"></div>',
-    unsafe_allow_html=True
-)
 
 exec(compile(_source, "app.py", "exec"), globals())
