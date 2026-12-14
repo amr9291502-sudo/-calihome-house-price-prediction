@@ -268,7 +268,7 @@ with st.sidebar:
     st.markdown("---")
     page = st.radio(
         "WORKSPACE",
-        ["Overview", "Explore Data", "Price Prediction", "Regression Lab",
+        ["Overview", "Explore Data", "Market Map", "Price Prediction", "Regression Lab",
          "Market Segments", "Model Insights", "About the Project"],
         label_visibility="visible",
     )
@@ -365,6 +365,94 @@ elif page == "Explore Data":
                      hover_data=["MedInc", "HouseAge", "AveRooms"])
     fig.update_layout(template="plotly_white", height=520)
     st.plotly_chart(fig, use_container_width=True)
+
+elif page == "Market Map":
+    hero("CALIFORNIA HOUSING · GEOGRAPHY", "Explore California's housing landscape.",
+         "Browse the locations of the dataset observations and see how median house values vary across the state.")
+
+    section("Map filters", "Narrow the observations by median house value and choose how many locations to display.")
+    filter_col, sample_col = st.columns([1.35, 1])
+    price_min = float(df[TARGET].min())
+    price_max = float(df[TARGET].max())
+
+    with filter_col:
+        price_range = st.slider(
+            "Median house value range (× $100,000)",
+            min_value=price_min,
+            max_value=price_max,
+            value=(price_min, price_max),
+            step=0.1,
+            help="The dataset target is measured in units of $100,000."
+        )
+
+    with sample_col:
+        point_limit = st.slider(
+            "Maximum locations on the map",
+            min_value=1000,
+            max_value=8000,
+            value=4000,
+            step=500,
+        )
+
+    map_data = df.loc[df[TARGET].between(price_range[0], price_range[1])].copy()
+    if map_data.empty:
+        st.info("No observations fall within this value range. Widen the slider to show locations.")
+    else:
+        visible_points = map_data.sample(
+            n=min(point_limit, len(map_data)),
+            random_state=42
+        ) if len(map_data) > point_limit else map_data
+
+        k1, k2, k3 = st.columns(3)
+        with k1:
+            metric("Matching observations", f"{len(map_data):,}", "Records inside the selected range")
+        with k2:
+            metric("Locations displayed", f"{len(visible_points):,}", "Sample shown on the map")
+        with k3:
+            metric("Average house value", money_from_target(float(map_data[TARGET].mean())),
+                   "Average of matching records")
+
+        fig = px.scatter_map(
+            visible_points,
+            lat="Latitude",
+            lon="Longitude",
+            color=TARGET,
+            color_continuous_scale=["#EAF3FF", "#B3D3FA", "#5A9AE8", "#245FA6", "#153657"],
+            opacity=0.72,
+            zoom=3.4,
+            center={"lat": 37.2, "lon": -119.7},
+            hover_data={
+                "Latitude": ":.3f",
+                "Longitude": ":.3f",
+                TARGET: ":.2f",
+                "MedInc": ":.2f",
+                "HouseAge": True,
+                "AveRooms": ":.1f",
+            },
+            labels={
+                TARGET: "Median value (× $100,000)",
+                "Latitude": "Latitude",
+                "Longitude": "Longitude",
+                "MedInc": "Median income",
+                "HouseAge": "House age",
+                "AveRooms": "Average rooms",
+            },
+            title="California housing observations",
+            height=620,
+        )
+        fig.update_layout(
+            template="plotly_white",
+            map_style="open-street-map",
+            margin=dict(l=8, r=8, t=54, b=8),
+            coloraxis_colorbar=dict(title="Value<br>(× $100k)"),
+        )
+        st.plotly_chart(fig, use_container_width=True, config={"scrollZoom": True})
+
+        st.caption(
+            "Each marker represents a California census block group in the original dataset. "
+            "The map displays a reproducible sample when the filtered dataset contains more "
+            "locations than the selected limit. Values are historical dataset targets, not live listings."
+        )
 
 elif page == "Price Prediction":
     hero("PREDICTION STUDIO", "Estimate a property's market value.",
