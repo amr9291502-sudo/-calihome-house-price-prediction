@@ -5,6 +5,7 @@ warnings.filterwarnings("ignore")
 import numpy as np
 import pandas as pd
 import streamlit as st
+import streamlit.components.v1 as components
 import plotly.express as px
 import plotly.graph_objects as go
 
@@ -31,7 +32,7 @@ st.set_page_config(
     page_title="CaliHome | Housing Intelligence",
     page_icon="⌂",
     layout="wide",
-    initial_sidebar_state="auto",
+    initial_sidebar_state="expanded",
 )
 
 # ------------------------------------------------------------
@@ -262,6 +263,11 @@ def money_from_target(value):
 
 # ------------------------------------------------------------
 # ------------------------------------------------------------
+def _collapse_sidebar_after_navigation():
+    """Collapse the navigation drawer after the user chooses a page."""
+    st.session_state["_calihome_collapse_sidebar_after_navigation"] = True
+
+
 # Sidebar navigation
 # ------------------------------------------------------------
 with st.sidebar:
@@ -273,7 +279,41 @@ with st.sidebar:
         ["Overview", "Explore Data", "Market Map", "Price Prediction", "Regression Lab",
          "Market Segments", "Model Insights", "About the Project"],
         label_visibility="visible",
+        key="calihome_page_navigation",
+        on_change=_collapse_sidebar_after_navigation,
     )
+    # After a user changes pages, use Streamlit's own collapse button so the
+    # drawer closes cleanly on phones, tablets, split-screen, and desktop.
+    if st.session_state.pop("_calihome_collapse_sidebar_after_navigation", False):
+        components.html(
+            """
+            <script>
+            (function () {
+                let attempts = 0;
+                const timer = setInterval(function () {
+                    attempts += 1;
+                    try {
+                        const doc = window.parent.document;
+                        const closeButton =
+                            doc.querySelector('[data-testid="stSidebarCollapseButton"]') ||
+                            doc.querySelector('button[aria-label="Close sidebar"]') ||
+                            doc.querySelector('button[title="Close sidebar"]');
+                        if (closeButton) {
+                            closeButton.click();
+                            clearInterval(timer);
+                            return;
+                        }
+                    } catch (error) {
+                        // Retry briefly while the parent Streamlit page renders.
+                    }
+                    if (attempts >= 40) clearInterval(timer);
+                }, 100);
+            })();
+            </script>
+            """,
+            height=1,
+            width=1,
+        )
     st.markdown("---")
     st.markdown("**PROJECT STATUS**")
     st.markdown("🟢 Data pipeline ready")
