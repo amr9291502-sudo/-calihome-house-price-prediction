@@ -14,9 +14,9 @@ codeTextColor = "#EAF3FB"
 font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
 headingFont = "'Plus Jakarta Sans':https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&display=swap"
 
-dataframeBorderColor = "#DEE6EE"
-dataframeHeaderBackgroundColor = "#12324A"
-dataframeHeaderTextColor = "#FFFFFF"
+dataframeBorderColor = "#294A63"
+dataframeHeaderBackgroundColor = "#0B2A47"
+dataframeHeaderTextColor = "#EAF4FC"
 
 chartCategoricalColors = ["#2563EB", "#28AEBB", "#0F766E", "#7CBCC4", "#64748B", "#F59E0B"]
 chartSequentialColors = ["#EAF3FF", "#D6E8FF", "#B3D3FA", "#86B8F3", "#5A9AE8", "#3478CB", "#245FA6", "#1B477C", "#153657"]
