@@ -1,0 +1,31 @@
+[theme]
+base = "light"
+primaryColor = "#8A05FF"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F4F0FF"
+textColor = "#0D0D0D"
+linkColor = "#6500CC"
+borderColor = "#E3E3E3"
+codeBackgroundColor = "#F4F0FF"
+codeTextColor = "#0D0D0D"
+
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+headingFont = "'Plus Jakarta Sans':https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+
+dataframeBorderColor = "#E3E3E3"
+dataframeHeaderBackgroundColor = "#6500CC"
+dataframeHeaderTextColor = "#FFFFFF"
+
+chartCategoricalColors = ["#8A05FF", "#6500CC", "#B98BFF", "#33ACFF", "#009E7A", "#6B6B6B"]
+chartSequentialColors = ["#F4F0FF", "#E7DBFF", "#D8BDFF", "#CBA8FF", "#B98BFF", "#A66BFF", "#9345FF", "#8124F2", "#710DDE", "#6500CC"]
+
+[theme.sidebar]
+backgroundColor = "#FBFAFF"
+secondaryBackgroundColor = "#FFFFFF"
+borderColor = "#EAE5F2"
+
+[server]
+headless = true
+
+[browser]
+gatherUsageStats = false
