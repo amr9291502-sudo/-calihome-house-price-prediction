@@ -6,6 +6,9 @@ import plotly.express as px
 def render_market_map(df, target, money_from_target, hero, section, metric):
     hero("CALIFORNIA · GEOSPATIAL INTELLIGENCE", "Explore the housing market on a map.",
          "Filter real California Housing observations and explore value patterns with interactive map and density layers.")
+    dark_mode = st.session_state.get("calihome_dark_mode", False)
+    chart_template = "plotly_dark" if dark_mode else "plotly_white"
+    map_style = "carto-darkmatter" if dark_mode else "open-street-map"
     a,b,c=st.columns(3)
     with a: metric("Mapped observations",f"{len(df):,}","California Housing dataset")
     with b: metric("Average median value",money_from_target(df[target].mean()),"Historical dataset average")
@@ -43,16 +46,16 @@ def render_market_map(df, target, money_from_target, hero, section, metric):
             color_continuous_scale="Viridis",opacity=.72,hover_name="Block group row",
             hover_data={"Latitude":":.3f","Longitude":":.3f",target:":.3f","MedInc":":.2f",
                         "HouseAge":":.0f","AveRooms":":.1f","Population":":,.0f"},
-            zoom=4.2,center={"lat":37.2,"lon":-119.5},mapbox_style="open-street-map",height=610)
-        fig.update_layout(margin=dict(l=0,r=0,t=8,b=0),coloraxis_colorbar=dict(title=label))
+            zoom=4.2,center={"lat":37.2,"lon":-119.5},mapbox_style=map_style,height=610)
+        fig.update_layout(template=chart_template,margin=dict(l=0,r=0,t=8,b=0),coloraxis_colorbar=dict(title=label))
         st.plotly_chart(fig,use_container_width=True,config={"scrollZoom":True,"displaylogo":False})
         st.caption("Points are sampled for browser performance; summary cards use all filtered observations.")
     with density_tab:
         st.caption("Density highlights the spatial distribution of observations, not transaction volume or population.")
         fig=px.density_mapbox(filtered,lat="Latitude",lon="Longitude",z=target,radius=13,
-            center={"lat":37.2,"lon":-119.5},zoom=4.2,mapbox_style="open-street-map",
+            center={"lat":37.2,"lon":-119.5},zoom=4.2,mapbox_style=map_style,
             color_continuous_scale="Plasma",height=610,hover_data={"MedInc":":.2f","HouseAge":":.0f"})
-        fig.update_layout(margin=dict(l=0,r=0,t=8,b=0))
+        fig.update_layout(template=chart_template,margin=dict(l=0,r=0,t=8,b=0))
         st.plotly_chart(fig,use_container_width=True,config={"scrollZoom":True,"displaylogo":False})
     section("Filtered area snapshot")
     cols=["MedInc","HouseAge","AveRooms","AveBedrms","Population","AveOccup",target]
