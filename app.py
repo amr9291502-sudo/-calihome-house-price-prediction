@@ -167,7 +167,40 @@ for _node in _tree.body:
         break
 
 _lines = _source.splitlines(keepends=True)
-_injection = "st.markdown(_CALIHOME_NAV_CSS, unsafe_allow_html=True)\nst.html(\"<script>\\n(function () {\\n  const root = document.documentElement;\\n  const protect = () => {\\n    if (root.getAttribute(\\\"translate\\\") !== \\\"no\\\") root.setAttribute(\\\"translate\\\", \\\"no\\\");\\n    if (!root.classList.contains(\\\"notranslate\\\")) root.classList.add(\\\"notranslate\\\");\\n    if (document.body) {\\n      if (document.body.getAttribute(\\\"translate\\\") !== \\\"no\\\") document.body.setAttribute(\\\"translate\\\", \\\"no\\\");\\n      if (!document.body.classList.contains(\\\"notranslate\\\")) document.body.classList.add(\\\"notranslate\\\");\\n    }\\n    const app = document.querySelector(\\\".stApp\\\");\\n    if (app && !app.classList.contains(\\\"notranslate\\\")) app.classList.add(\\\"notranslate\\\");\\n    let meta = document.head.querySelector('meta[name=\\\"google\\\"]');\\n    if (!meta) {\\n      meta = document.createElement(\\\"meta\\\");\\n      meta.name = \\\"google\\\";\\n      document.head.appendChild(meta);\\n    }\\n    if (meta.content !== \\\"notranslate\\\") meta.content = \\\"notranslate\\\";\\n  };\\n  protect();\\n  new MutationObserver(protect).observe(root, {\\n    attributes: true,\\n    attributeFilter: [\\\"lang\\\", \\\"translate\\\", \\\"class\\\"]\\n  });\\n  if (document.body) {\\n    new MutationObserver(protect).observe(document.body, { childList: true, subtree: true });\\n  }\\n})();\\n</script>\", unsafe_allow_javascript=True)\n"
+_injection = """st.markdown(_CALIHOME_NAV_CSS, unsafe_allow_html=True)
+st.html('''<script>
+(function () {
+  const doc = window.parent.document;
+  const installTranslator = () => {
+    if (!doc || !doc.body || doc.getElementById("calihome-language-switcher")) return;
+    const host = doc.createElement("div");
+    host.id = "calihome-language-switcher";
+    host.style.cssText = "position:fixed;top:14px;right:22px;z-index:999999;background:#ffffff;border:1px solid #DEE6EE;border-radius:10px;padding:7px 10px;box-shadow:0 4px 16px rgba(16,36,61,.12);";
+    const target = doc.createElement("div");
+    target.id = "google_translate_element";
+    host.appendChild(target);
+    doc.body.appendChild(host);
+    window.googleTranslateElementInit = function () {
+      if (window.google && window.google.translate) {
+        new window.google.translate.TranslateElement({
+          pageLanguage: "en",
+          includedLanguages: "en,ar",
+          autoDisplay: false,
+          layout: window.google.translate.TranslateElement.InlineLayout.SIMPLE
+        }, "google_translate_element");
+      }
+    };
+    const script = doc.createElement("script");
+    script.src = "https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
+    script.async = true;
+    doc.head.appendChild(script);
+  };
+  installTranslator();
+  const observer = new MutationObserver(() => installTranslator());
+  observer.observe(doc.documentElement, {childList:true, subtree:true});
+})();
+</script>''', unsafe_allow_javascript=True)
+"""
 
 if _page_config_end is not None:
     _lines.insert(_page_config_end, _injection)
