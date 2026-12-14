@@ -2,27 +2,27 @@
 base = "light"
 primaryColor = "#8A05FF"
 backgroundColor = "#FFFFFF"
-secondaryBackgroundColor = "#F8F8FA"
-textColor = "#17151C"
+secondaryBackgroundColor = "#F5F7F6"
+textColor = "#171E19"
 linkColor = "#6500CC"
-borderColor = "#E8E5ED"
-codeBackgroundColor = "#F7F6FA"
-codeTextColor = "#17151C"
+borderColor = "#DDE4E1"
+codeBackgroundColor = "#F5F7F6"
+codeTextColor = "#171E19"
 
-font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
-headingFont = "'Plus Jakarta Sans':https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+font = "sans serif"
+headingFont = "sans serif"
 
-dataframeBorderColor = "#E8E5ED"
-dataframeHeaderBackgroundColor = "#F8F8FA"
-dataframeHeaderTextColor = "#17151C"
+dataframeBorderColor = "#DDE4E1"
+dataframeHeaderBackgroundColor = "#F5F7F6"
+dataframeHeaderTextColor = "#171E19"
 
-chartCategoricalColors = ["#8A05FF", "#6500CC", "#159B76", "#3D8BFF", "#C08BFF", "#777580"]
-chartSequentialColors = ["#F1E9FF", "#E3D2FF", "#D5BBFF", "#C39CFF", "#B27BFF", "#A05AFF", "#8A05FF", "#6500CC"]
+chartCategoricalColors = ["#171E19", "#8A05FF", "#B7C6C2", "#D5A900", "#159B76", "#777580"]
+chartSequentialColors = ["#FFF3BF", "#FFE17C", "#D9C15E", "#B7C6C2", "#697A73", "#171E19"]
 
 [theme.sidebar]
-backgroundColor = "#FBFAFD"
+backgroundColor = "#F5F7F6"
 secondaryBackgroundColor = "#FFFFFF"
-borderColor = "#E8E5ED"
+borderColor = "#DDE4E1"
 
 [server]
 headless = true
