@@ -78,6 +78,59 @@ html, body, [class*="css"] {font-family:'DM Sans','Manrope',sans-serif;}
 }
 .section-sub {color:#B9CEDF; font-size:13px; line-height:1.6; margin-bottom:16px;}
 
+
+/* Premium page hero: retain the coastal glow without reducing text contrast. */
+.hero {
+  position:relative; isolation:isolate; overflow:hidden;
+  background:linear-gradient(115deg,rgba(9,29,53,.94) 0%,rgba(14,64,94,.91) 58%,rgba(13,116,132,.88) 100%);
+  border:1px solid rgba(130,219,230,.23);
+  border-radius:24px; padding:34px 36px; color:#F5FAFF;
+  box-shadow:0 20px 48px rgba(0,8,22,.26),inset 0 1px 0 rgba(220,248,255,.08);
+  margin-bottom:22px;
+  backdrop-filter:blur(10px);
+}
+.hero:before {
+  content:""; position:absolute; z-index:-1; width:520px; height:520px;
+  right:-120px; top:-290px; border-radius:50%; pointer-events:none;
+  background:radial-gradient(circle,rgba(68,211,220,.23) 0%,rgba(68,211,220,.08) 38%,transparent 70%);
+  animation:calihome-glow 11s ease-in-out infinite alternate;
+}
+.hero:after {
+  content:""; position:absolute; z-index:-1; width:300px; height:300px;
+  border:1px solid rgba(255,255,255,.15); border-radius:50%;
+  right:-52px; top:-150px; pointer-events:none;
+  box-shadow:0 0 0 24px rgba(255,255,255,.035),0 0 0 52px rgba(255,255,255,.025),
+             0 0 0 82px rgba(255,255,255,.018);
+}
+.hero-kicker {
+  position:relative; z-index:1; display:inline-flex; align-items:center;
+  gap:8px; padding:7px 12px; border-radius:999px;
+  border:1px solid rgba(158,220,228,.28); background:rgba(8,28,49,.34);
+  font-size:10px; letter-spacing:2px; text-transform:uppercase;
+  color:#A8E8EC; font-weight:800;
+}
+.hero-kicker:before {content:"✦"; color:#6DE0E4; font-size:12px;}
+.hero h1 {
+  position:relative; z-index:1; font-family:'Manrope',sans-serif;
+  font-size:clamp(28px,3vw,41px); line-height:1.14; letter-spacing:-.7px;
+  margin:14px 0 11px; color:#fff; max-width:950px;
+}
+.hero p {
+  position:relative; z-index:1; color:#D7E9F5; font-size:14px;
+  line-height:1.75; margin:0; max-width:780px;
+}
+@keyframes calihome-glow {
+  from {transform:translate3d(-12px,8px,0) scale(.92); opacity:.72;}
+  to {transform:translate3d(12px,-4px,0) scale(1.08); opacity:1;}
+}
+@media (max-width:640px) {
+  .hero {padding:25px 21px; border-radius:18px;}
+  .hero h1 {font-size:clamp(25px,7vw,33px);}
+}
+@media (prefers-reduced-motion:reduce) {
+  .hero:before {animation:none !important;}
+}
+
 /* One shared glass surface language for every CaliHome information card. */
 .metric-card,.panel,.model-spotlight,
 [data-testid="stVerticalBlockBorderWrapper"] {
