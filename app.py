@@ -167,7 +167,26 @@ for _node in _tree.body:
         break
 
 _lines = _source.splitlines(keepends=True)
-_injection = "st.markdown(_CALIHOME_NAV_CSS, unsafe_allow_html=True)\n"
+_injection = (
+    "st.markdown(_CALIHOME_NAV_CSS, unsafe_allow_html=True)\\n"
+    "st.components.v1.html('''<script>\\n"
+    "(function () {\\n"
+    "  try {\\n"
+    "    const doc = window.parent.document;\\n"
+    "    const enforceEnglish = () => {\\n"
+    "      doc.documentElement.lang = 'en';\\n"
+    "      doc.documentElement.setAttribute('translate', 'no');\\n"
+    "      if (doc.body) doc.body.setAttribute('translate', 'no');\\n"
+    "      let meta = doc.querySelector('meta[name=\\\"google\\\"]');\\n"
+    "      if (!meta) { meta = doc.createElement('meta'); meta.name = 'google'; doc.head.appendChild(meta); }\\n"
+    "      meta.content = 'notranslate';\\n"
+    "    };\\n"
+    "    enforceEnglish();\\n"
+    "    new MutationObserver(enforceEnglish).observe(doc.documentElement, { attributes: true, attributeFilter: ['lang'] });\\n"
+    "  } catch (error) { console.warn('CaliHome language guard could not access the parent document.', error); }\\n"
+    "})();\\n"
+    "</script>''', height=0, scrolling=False)\\n"
+)
 
 if _page_config_end is not None:
     _lines.insert(_page_config_end, _injection)
