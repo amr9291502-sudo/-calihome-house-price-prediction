@@ -1,0 +1,68 @@
+name: CaliHome code validation
+
+on:
+  push:
+    branches:
+      - redesign/calihome-premium-ui
+
+permissions:
+  contents: read
+
+jobs:
+  syntax-and-source-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile Streamlit entry points
+        run: python -m py_compile app.py market_map.py streamlit_app.py
+      - name: Validate compressed application source and preserved ML contract
+        run: |
+          python - <<'PY'
+          import ast
+          import base64
+          import gzip
+          import pathlib
+          import re
+
+          root = pathlib.Path(".")
+          app = (root / "app.py").read_text(encoding="utf-8")
+          market_map = (root / "market_map.py").read_text(encoding="utf-8")
+          payload = (root / "app_source.py.gz.b64").read_text(encoding="utf-8").strip()
+          source = gzip.decompress(base64.b64decode(payload)).decode("utf-8")
+
+          ast.parse(app, filename="app.py")
+          ast.parse(market_map, filename="market_map.py")
+          ast.parse(source, filename="decoded_app_source.py")
+
+          required_pages = [
+              "Overview", "Explore Data", "Price Prediction", "Regression Lab",
+              "Market Segments", "Model Insights", "About the Project"
+          ]
+          missing = [page for page in required_pages if page not in source]
+          assert not missing, f"Missing expected page content: {missing}"
+
+          feature_match = re.search(r"FEATURES\\s*=\\s*\\[(.*?)\\]", source, re.S)
+          assert feature_match, "Could not locate the model feature schema."
+          feature_order = re.findall(r"""['"]([A-Za-z]+)['"]""", feature_match.group(1))
+          expected = ["MedInc", "HouseAge", "AveRooms", "AveBedrms",
+                      "Population", "AveOccup", "Latitude", "Longitude"]
+          assert feature_order[:8] == expected, (
+              f"Prediction feature order changed: {feature_order[:8]}"
+          )
+
+          assert 'bundle["reg_models"]["Random Forest"]' in app
+          assert "model.predict(row)" in app
+          assert "calihome_dark_mode" in app
+          assert 'data-theme="' in app
+          assert "plotly_dark" in app and "plotly_white" in app
+          assert "carto-darkmatter" in market_map
+          assert "map_style" in market_map
+
+          print("PASS: Python syntax, compressed app source, seven main pages,")
+          print("      prediction feature order, Random Forest call, and theme hooks.")
+          PY
