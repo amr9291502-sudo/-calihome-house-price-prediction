@@ -167,41 +167,7 @@ for _node in _tree.body:
         break
 
 _lines = _source.splitlines(keepends=True)
-_injection = """st.markdown(_CALIHOME_NAV_CSS, unsafe_allow_html=True)
-st.html('''<script>
-(function () {
-  const doc = window.parent.document;
-  const installTranslator = () => {
-    if (!doc || !doc.body || doc.getElementById("calihome-language-switcher")) return;
-    const host = doc.createElement("div");
-    host.id = "calihome-language-switcher";
-    host.style.cssText = "position:fixed;top:14px;right:22px;z-index:999999;background:#ffffff;border:1px solid #DEE6EE;border-radius:10px;padding:7px 10px;box-shadow:0 4px 16px rgba(16,36,61,.12);";
-    const target = doc.createElement("div");
-    target.id = "google_translate_element";
-    host.appendChild(target);
-    doc.body.appendChild(host);
-    const win = doc.defaultView;
-    win.googleTranslateElementInit = function () {
-      if (win.google && win.google.translate) {
-        new win.google.translate.TranslateElement({
-          pageLanguage: "en",
-          includedLanguages: "en,ar",
-          autoDisplay: false,
-          layout: win.google.translate.TranslateElement.InlineLayout.SIMPLE
-        }, "google_translate_element");
-      }
-    };
-    const script = doc.createElement("script");
-    script.src = "https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
-    script.async = true;
-    doc.head.appendChild(script);
-  };
-  installTranslator();
-  const observer = new MutationObserver(() => installTranslator());
-  observer.observe(doc.documentElement, {childList:true, subtree:true});
-})();
-</script>''', unsafe_allow_javascript=True)
-"""
+_injection = "st.markdown(_CALIHOME_NAV_CSS, unsafe_allow_html=True)\n"
 
 if _page_config_end is not None:
     _lines.insert(_page_config_end, _injection)
