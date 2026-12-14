@@ -10,21 +10,86 @@ _source = Path(__file__).with_name("app_source_unpacked.py").read_text(encoding=
 # Shared interaction styling: sidebar active state + responsive hover cards.
 _CALIHOME_NAV_CSS = """
 <style>
-/* Let Streamlit control sidebar open/closed state at every screen size. */
+/* Responsive sidebar sizing: desktop rail, tablet rail, mobile drawer.
+   Streamlit retains control of visibility, slide-in transform and toggle buttons. */
 [data-testid="stSidebar"] {
-    box-sizing: border-box;
-    max-width: min(280px, 86vw) !important;
+    box-sizing: border-box !important;
+    width: clamp(14.5rem, 22vw, 17.5rem) !important;
+    min-width: 0 !important;
+    max-width: min(17.5rem, 88vw) !important;
+}
+[data-testid="stSidebar"] > div:first-child {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+}
+[data-testid="stSidebar"] [data-testid="stSidebarContent"] {
+    box-sizing: border-box !important;
+    height: 100% !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+}
+[data-testid="stSidebar"] [data-testid="stVerticalBlock"],
+[data-testid="stSidebar"] [data-testid="stRadio"],
+[data-testid="stSidebar"] [role="radiogroup"] {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    min-width: 0 !important;
+}
+[data-testid="stSidebar"] [role="radiogroup"] label {
+    max-width: 100% !important;
+    min-width: 0 !important;
+}
+[data-testid="stSidebar"] [role="radiogroup"] label p,
+[data-testid="stSidebar"] [role="radiogroup"] label span {
+    min-width: 0 !important;
+    overflow-wrap: anywhere !important;
 }
 
-/* Keep the page canvas fluid when the sidebar is closed or the window is split. */
+/* Medium split-screen / tablet: slightly narrower sidebar and fluid content. */
+@media (min-width: 769px) and (max-width: 1100px) {
+    [data-testid="stSidebar"] {
+        width: clamp(13.5rem, 23vw, 15.5rem) !important;
+        max-width: 30vw !important;
+    }
+}
+
+/* Phones and narrow split-screen windows: use Streamlit's native slide-over drawer. */
 @media (max-width: 768px) {
+    [data-testid="stSidebar"] {
+        width: min(86vw, 19rem) !important;
+        min-width: 0 !important;
+        max-width: 86vw !important;
+    }
+    [data-testid="stSidebar"] > div:first-child {
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+    }
     [data-testid="stMain"],
     [data-testid="stMainBlockContainer"] {
+        box-sizing: border-box !important;
         min-width: 0 !important;
         width: 100% !important;
         max-width: 100% !important;
-        box-sizing: border-box !important;
     }
+    [data-testid="stMainBlockContainer"] {
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+    }
+}
+
+/* Keep content from forcing the sidebar or main canvas wider than the viewport. */
+[data-testid="stMain"] {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+}
+[data-testid="stMainBlockContainer"] {
+    box-sizing: border-box !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
 }
 
 /* Responsive KPI layout:
