@@ -5,6 +5,7 @@ warnings.filterwarnings("ignore")
 import numpy as np
 import pandas as pd
 import streamlit as st
+import streamlit.components.v1 as components
 import plotly.express as px
 import plotly.graph_objects as go
 
@@ -31,7 +32,7 @@ st.set_page_config(
     page_title="CaliHome | Housing Intelligence",
     page_icon="⌂",
     layout="wide",
-    initial_sidebar_state="locked",
+    initial_sidebar_state="expanded",
 )
 
 # ------------------------------------------------------------
@@ -53,24 +54,126 @@ html, body, [class*="css"] {font-family:'DM Sans','Manrope',sans-serif;}
 [data-testid="stSidebar"] [data-testid="stRadio"] label {padding:8px 10px; border-radius:9px;}
 [data-testid="stSidebar"] [data-testid="stRadio"] label:hover {background:#1B385B;}
 .hero {
-  background:linear-gradient(115deg,#10243D 0%,#173E68 58%,#216E91 100%);
-  border-radius:22px; padding:30px 34px; color:white; position:relative; overflow:hidden;
-  box-shadow:0 16px 38px rgba(16,36,61,.16); margin-bottom:22px;
+  position:relative; isolation:isolate; overflow:hidden;
+  background:linear-gradient(115deg,#0D2038 0%,#16456E 54%,#17859A 100%);
+  border:1px solid rgba(255,255,255,.16);
+  border-radius:24px; padding:34px 36px; color:white;
+  box-shadow:0 20px 48px rgba(16,36,61,.19), inset 0 1px 0 rgba(255,255,255,.12);
+  margin-bottom:22px;
 }
-.hero:after {content:""; position:absolute; width:270px; height:270px; border:1px solid rgba(255,255,255,.13);
-  border-radius:50%; right:-45px; top:-135px; box-shadow:0 0 0 28px rgba(255,255,255,.035),0 0 0 58px rgba(255,255,255,.025);}
-.hero-kicker {font-size:11px; letter-spacing:2.2px; text-transform:uppercase; color:#9EDCE4; font-weight:800;}
-.hero h1 {font-family:'Manrope',sans-serif; font-size:34px; line-height:1.15; margin:8px 0 9px; color:#fff;}
-.hero p {color:#D3E2F2; font-size:14px; margin:0; max-width:760px;}
-.section-title {font-family:'Manrope',sans-serif; font-weight:800; font-size:22px; color:#14243A; margin:18px 0 4px;}
-.section-sub {color:#718096; font-size:13px; margin-bottom:16px;}
-.metric-card {background:#fff; border:1px solid #E5EBF3; border-radius:16px; padding:17px 18px;
-  box-shadow:0 5px 18px rgba(25,48,78,.045); min-height:112px;}
-.metric-label {color:#718096; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:1px;}
-.metric-value {font-family:'Manrope',sans-serif; color:#14243A; font-weight:800; font-size:27px; margin-top:7px;}
-.metric-note {font-size:11px; color:#8795A8; margin-top:2px;}
-.panel {background:#fff; border:1px solid #E5EBF3; border-radius:16px; padding:18px 20px;
-  box-shadow:0 5px 18px rgba(25,48,78,.04); margin-bottom:14px;}
+.hero:before {
+  content:""; position:absolute; z-index:-1; width:520px; height:520px;
+  right:-120px; top:-290px; border-radius:50%; pointer-events:none;
+  background:radial-gradient(circle,rgba(68,211,220,.23) 0%,rgba(68,211,220,.08) 38%,transparent 70%);
+  animation:calihome-glow 11s ease-in-out infinite alternate;
+}
+.hero:after {
+  content:""; position:absolute; z-index:-1; width:300px; height:300px;
+  border:1px solid rgba(255,255,255,.15); border-radius:50%;
+  right:-52px; top:-150px; pointer-events:none;
+  box-shadow:0 0 0 24px rgba(255,255,255,.035),0 0 0 52px rgba(255,255,255,.025),
+             0 0 0 82px rgba(255,255,255,.018);
+}
+.hero-kicker {
+  position:relative; z-index:1; display:inline-flex; align-items:center;
+  gap:8px; padding:7px 12px; border-radius:999px;
+  border:1px solid rgba(158,220,228,.28); background:rgba(8,28,49,.26);
+  font-size:10px; letter-spacing:2px; text-transform:uppercase;
+  color:#A8E8EC; font-weight:800;
+}
+.hero-kicker:before {content:"✦"; color:#6DE0E4; font-size:12px;}
+.hero h1 {
+  position:relative; z-index:1; font-family:'Manrope',sans-serif;
+  font-size:clamp(28px,3vw,41px); line-height:1.14; letter-spacing:-.7px;
+  margin:14px 0 11px; color:#fff; max-width:950px;
+}
+.hero p {
+  position:relative; z-index:1; color:#D7E9F5; font-size:14px;
+  line-height:1.75; margin:0; max-width:780px;
+}
+@keyframes calihome-glow {
+  from {transform:translate3d(-12px,8px,0) scale(.92); opacity:.72;}
+  to {transform:translate3d(12px,-4px,0) scale(1.08); opacity:1;}
+}
+.section-title {
+  display:flex; align-items:center; gap:11px;
+  font-family:'Manrope',sans-serif; font-weight:800; font-size:22px;
+  color:#14243A; margin:22px 0 5px;
+}
+.section-title:before {
+  content:""; width:5px; height:23px; flex:0 0 5px; border-radius:9px;
+  background:linear-gradient(180deg,#2864DC,#27B6C5);
+  box-shadow:0 3px 10px rgba(39,169,185,.24);
+}
+.section-sub {color:#718096; font-size:13px; line-height:1.6; margin-bottom:16px;}
+.metric-card {
+  position:relative; isolation:isolate; overflow:hidden;
+  background:linear-gradient(145deg,#FFFFFF 0%,#F9FCFF 100%);
+  border:1px solid #E2EAF3; border-radius:18px; padding:19px 20px;
+  box-shadow:0 7px 22px rgba(25,48,78,.055); min-height:120px;
+  transition:transform .24s ease,box-shadow .24s ease,border-color .24s ease;
+}
+.metric-card:before {
+  content:""; position:absolute; top:0; left:18px; right:18px; height:3px;
+  border-radius:0 0 6px 6px;
+  background:linear-gradient(90deg,#2864DC,#27B6C5,#7BD5D3);
+  opacity:.9;
+}
+.metric-card:after {
+  content:""; position:absolute; z-index:-1; width:120px; height:120px;
+  right:-64px; bottom:-76px; border-radius:50%;
+  background:radial-gradient(circle,rgba(39,182,197,.10),transparent 70%);
+}
+.metric-label {
+  position:relative; z-index:1; color:#718096; font-size:10px;
+  font-weight:800; text-transform:uppercase; letter-spacing:1.1px; line-height:1.45;
+}
+.metric-value {
+  position:relative; z-index:1; font-family:'Manrope',sans-serif;
+  color:#14243A; font-weight:800; font-size:27px; line-height:1.2; margin-top:9px;
+}
+.metric-note {position:relative; z-index:1; font-size:11px; color:#8795A8; margin-top:5px;}
+.panel {
+  position:relative; background:#fff; border:1px solid #E5EBF3;
+  border-radius:17px; padding:18px 20px;
+  box-shadow:0 6px 20px rgba(25,48,78,.045); margin-bottom:14px;
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
+}
+@media (hover:hover) and (pointer:fine) {
+  .metric-card:hover,.panel:hover {
+    transform:translateY(-4px);
+    border-color:#B8D9E8;
+    box-shadow:0 15px 30px rgba(25,72,100,.12);
+  }
+}
+.model-spotlight {
+  display:flex; align-items:center; justify-content:space-between; gap:18px;
+  padding:16px 19px; margin:2px 0 24px; border-radius:18px;
+  border:1px solid #CFE5EE;
+  background:linear-gradient(105deg,#FFFFFF 0%,#F0F8FC 58%,#E9F7F7 100%);
+  box-shadow:0 8px 22px rgba(28,89,112,.065);
+}
+.spotlight-main {display:flex; align-items:center; gap:14px; min-width:0;}
+.spotlight-icon {
+  display:grid; place-items:center; flex:0 0 44px; width:44px; height:44px;
+  border-radius:14px; color:#fff; font-size:19px;
+  background:linear-gradient(140deg,#2864DC,#27B6C5);
+  box-shadow:0 7px 16px rgba(40,100,220,.19);
+}
+.spotlight-kicker {font-size:9px; font-weight:800; letter-spacing:1.6px; color:#21869A; text-transform:uppercase;}
+.spotlight-title {font-family:'Manrope',sans-serif; font-size:15px; font-weight:800; color:#14243A; margin:3px 0;}
+.spotlight-meta {font-size:11px; color:#74869A;}
+.spotlight-badge {
+  white-space:nowrap; border-radius:999px; padding:7px 11px;
+  background:#DDF3F1; color:#167C78; font-size:9px; font-weight:800; letter-spacing:.8px;
+}
+@media (max-width:640px) {
+  .hero {padding:25px 21px; border-radius:18px;}
+  .hero h1 {font-size:clamp(25px,7vw,33px);}
+  .model-spotlight {align-items:flex-start; flex-direction:column; gap:12px; padding:15px;}
+  .spotlight-title {font-size:14px;}
+  .spotlight-badge {white-space:normal;}
+}
 div[data-testid="stDataFrame"] {border:1px solid #E5EBF3; border-radius:12px; overflow:hidden;}
 .stButton>button {background:linear-gradient(100deg,#2864DC,#27A9B9); color:white; border:0; border-radius:10px;
   padding:10px 20px; font-weight:700; transition:all .2s ease;}
@@ -262,6 +365,11 @@ def money_from_target(value):
 
 # ------------------------------------------------------------
 # ------------------------------------------------------------
+def _collapse_sidebar_after_navigation():
+    """Close the sidebar after the user selects a different workspace page."""
+    st.session_state["_calihome_close_sidebar_after_navigation"] = True
+
+
 # Sidebar navigation
 # ------------------------------------------------------------
 with st.sidebar:
@@ -273,7 +381,39 @@ with st.sidebar:
         ["Overview", "Explore Data", "Market Map", "Price Prediction", "Regression Lab",
          "Market Segments", "Model Insights", "About the Project"],
         label_visibility="visible",
+        key="calihome_page_navigation",
+        on_change=_collapse_sidebar_after_navigation,
     )
+    if st.session_state.pop("_calihome_close_sidebar_after_navigation", False):
+        components.html(
+            """
+            <script>
+            (function () {
+                let attempts = 0;
+                const timer = setInterval(function () {
+                    attempts += 1;
+                    try {
+                        const doc = window.parent.document;
+                        const closeButton =
+                            doc.querySelector('[data-testid="stSidebarCollapseButton"]') ||
+                            doc.querySelector('button[aria-label="Close sidebar"]') ||
+                            doc.querySelector('button[title="Close sidebar"]');
+                        if (closeButton) {
+                            closeButton.click();
+                            clearInterval(timer);
+                            return;
+                        }
+                    } catch (error) {
+                        // The parent app may still be rendering; retry briefly.
+                    }
+                    if (attempts >= 40) clearInterval(timer);
+                }, 100);
+            })();
+            </script>
+            """,
+            height=1,
+            width=1,
+        )
     st.markdown("---")
     st.markdown("**PROJECT STATUS**")
     st.markdown("🟢 Data pipeline ready")
@@ -309,6 +449,20 @@ if page == "Overview":
     with c2: metric("Input variables", f"{len(FEATURES)}", "Property & location signals")
     with c3: metric("Top regression model", best_reg["Model"], f"R² {best_reg['R² Score']:.3f}")
     with c4: metric("Top classification model", best_cls["Model"], f"Accuracy {best_cls['Accuracy']:.1%}")
+    st.markdown(
+        f"""<div class="model-spotlight">
+          <div class="spotlight-main">
+            <div class="spotlight-icon">✦</div>
+            <div>
+              <div class="spotlight-kicker">MODEL SPOTLIGHT · CURRENT TEST RESULTS</div>
+              <div class="spotlight-title">{best_reg["Model"]} leads regression · {best_cls["Model"]} leads classification</div>
+              <div class="spotlight-meta">Regression R²: {best_reg["R² Score"]:.3f} &nbsp;·&nbsp; Classification accuracy: {best_cls["Accuracy"]:.1%}</div>
+            </div>
+          </div>
+          <div class="spotlight-badge">EVALUATION HIGHLIGHT</div>
+        </div>""",
+        unsafe_allow_html=True,
+    )
     section("Market snapshot", "A quick look at the distribution and geography of the dataset.")
     left, right = st.columns([1, 1.35])
     with left:
