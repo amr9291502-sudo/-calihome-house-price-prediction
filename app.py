@@ -167,26 +167,7 @@ for _node in _tree.body:
         break
 
 _lines = _source.splitlines(keepends=True)
-_injection = (
-    "st.markdown(_CALIHOME_NAV_CSS, unsafe_allow_html=True)\\n"
-    "st.components.v1.html('''<script>\\n"
-    "(function () {\\n"
-    "  try {\\n"
-    "    const doc = window.parent.document;\\n"
-    "    const enforceEnglish = () => {\\n"
-    "      if (doc.documentElement.lang !== 'en') doc.documentElement.lang = 'en';\\n"
-    "      if (doc.documentElement.getAttribute('translate') !== 'no') doc.documentElement.setAttribute('translate', 'no');\\n"
-    "      if (doc.body && doc.body.getAttribute('translate') !== 'no') doc.body.setAttribute('translate', 'no');\\n"
-    "      let meta = doc.querySelector('meta[name=\\\"google\\\"]');\\n"
-    "      if (!meta) { meta = doc.createElement('meta'); meta.name = 'google'; doc.head.appendChild(meta); }\\n"
-    "      if (meta.content !== 'notranslate') meta.content = 'notranslate';\\n"
-    "    };\\n"
-    "    enforceEnglish();\\n"
-    "    new MutationObserver(enforceEnglish).observe(doc.documentElement, { attributes: true, attributeFilter: ['lang'] });\\n"
-    "  } catch (error) { console.warn('CaliHome language guard could not access the parent document.', error); }\\n"
-    "})();\\n"
-    "</script>''', height=0, scrolling=False)\\n"
-)
+_injection = "st.markdown(_CALIHOME_NAV_CSS, unsafe_allow_html=True)\\n" + "st.components.v1.html("<script>(function(){try{const d=window.parent.document;d.documentElement.lang=\"en\";d.documentElement.setAttribute(\"translate\",\"no\");if(d.body)d.body.setAttribute(\"translate\",\"no\");let m=d.querySelector('meta[name=\"google\"]');if(!m){m=d.createElement(\"meta\");m.name=\"google\";d.head.appendChild(m)}m.content=\"notranslate\"}catch(e){console.warn(\"CaliHome language guard:\",e)}})();</script>", height=0, scrolling=False)\\n"
 
 if _page_config_end is not None:
     _lines.insert(_page_config_end, _injection)
