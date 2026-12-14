@@ -167,7 +167,7 @@ for _node in _tree.body:
         break
 
 _lines = _source.splitlines(keepends=True)
-_injection = "st.markdown(_CALIHOME_NAV_CSS, unsafe_allow_html=True)\\n" + "st.components.v1.html("<script>(function(){try{const d=window.parent.document;d.documentElement.lang=\"en\";d.documentElement.setAttribute(\"translate\",\"no\");if(d.body)d.body.setAttribute(\"translate\",\"no\");let m=d.querySelector('meta[name=\"google\"]');if(!m){m=d.createElement(\"meta\");m.name=\"google\";d.head.appendChild(m)}m.content=\"notranslate\"}catch(e){console.warn(\"CaliHome language guard:\",e)}})();</script>", height=0, scrolling=False)\\n"
+_injection = "st.markdown(_CALIHOME_NAV_CSS, unsafe_allow_html=True)\nst.components.v1.html(\"<script>(function(){try{const d=window.parent.document;d.documentElement.lang=\\\"en\\\";d.documentElement.setAttribute(\\\"translate\\\",\\\"no\\\");if(d.body)d.body.setAttribute(\\\"translate\\\",\\\"no\\\");let m=d.querySelector('meta[name=\\\"google\\\"]');if(!m){m=d.createElement(\\\"meta\\\");m.name=\\\"google\\\";d.head.appendChild(m)}m.content=\\\"notranslate\\\"}catch(e){console.warn(\\\"CaliHome language guard:\\\",e)}})();</script>\", height=0, scrolling=False)\n"
 
 if _page_config_end is not None:
     _lines.insert(_page_config_end, _injection)
