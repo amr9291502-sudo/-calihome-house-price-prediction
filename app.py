@@ -67,8 +67,29 @@ if _css_anchor not in _source:
 _source = _source.replace(_css_anchor, _theme_css, 1)
 
 _sidebar_anchor = 'with st.sidebar:\n    st.markdown("## ⌂ CaliHome")'
-_sidebar_replacement = '''with st.sidebar:
-    st.toggle("Dark mode", value=st.session_state.get("calihome_dark_mode", False), key="calihome_dark_mode")
+_sidebar_replacement = '''# Standalone appearance switch at the very top of the sidebar.
+st.markdown("""
+<style>
+[data-testid="stSidebar"] [data-testid="stToggle"] {
+  margin: 0.25rem 0 1rem 0;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid rgba(138,5,255,.28);
+  border-radius: 12px;
+  background: rgba(138,5,255,.07);
+}
+[data-testid="stSidebar"] [data-testid="stToggle"] label {
+  font-weight: 650;
+}
+</style>
+""", unsafe_allow_html=True)
+st.sidebar.toggle(
+    "🌙  Dark mode",
+    value=st.session_state.get("calihome_dark_mode", False),
+    key="calihome_dark_mode",
+    help="Switch between CaliHome light and dark appearance."
+)
+
+with st.sidebar:
     st.markdown("## ⌂ CaliHome")'''
 if _sidebar_anchor not in _source:
     raise RuntimeError("CaliHome sidebar insertion point was not found.")
