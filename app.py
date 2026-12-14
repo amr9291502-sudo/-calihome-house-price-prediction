@@ -10,6 +10,27 @@ _source = Path(__file__).with_name("app_source_unpacked.py").read_text(encoding=
 # Shared interaction styling: sidebar active state + responsive hover cards.
 _CALIHOME_NAV_CSS = """
 <style>
+/* Keep the left workspace sidebar permanently visible and expanded. */
+[data-testid="stSidebar"],
+[data-testid="stSidebar"][aria-expanded="false"] {
+    display: block !important;
+    visibility: visible !important;
+    width: 285px !important;
+    min-width: 285px !important;
+    max-width: 285px !important;
+    margin-left: 0 !important;
+    transform: translateX(0) !important;
+}
+[data-testid="stSidebar"] > div:first-child {
+    width: 285px !important;
+    min-width: 285px !important;
+}
+[data-testid="stSidebarCollapseButton"],
+[data-testid="stSidebarCollapsedControl"] {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+}
 /* Sidebar navigation */
 [data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] label,
 [data-testid="stSidebar"] [role="radiogroup"] > label {
