@@ -42,13 +42,42 @@ st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
 :root {
-  --ink:#14243A; --muted:#718096; --paper:#F4F7FB; --card:#FFFFFF;
-  --blue:#2864DC; --cyan:#27B6C5; --line:#E5EBF3; --navy:#10243D;
+  --ink:#EAF3FB; --muted:#B0C4D6; --paper:#07182D; --card:#FFFFFF;
+  --blue:#2864DC; --cyan:#27B6C5; --line:#29445E; --navy:#10243D;
 }
 html, body, [class*="css"] {font-family:'DM Sans','Manrope',sans-serif;}
-.stApp {background:linear-gradient(135deg,#F5F8FC 0%,#EEF3F9 100%); color:var(--ink);}
-[data-testid="stHeader"] {background:rgba(244,247,251,.82);}
-.block-container {padding-top:1.5rem; padding-bottom:3rem; max-width:1500px;}
+.stApp {
+  background-color:#06152B;
+  background-image:
+    linear-gradient(180deg,rgba(3,12,28,.52) 0%,rgba(4,16,34,.66) 50%,rgba(4,15,30,.82) 100%),
+    url("https://raw.githubusercontent.com/amr9291502-sudo/-calihome-house-price-prediction/main/assets/calihome-coastal-night.webp");
+  background-size:cover,cover;
+  background-position:center top,center top;
+  background-repeat:no-repeat,no-repeat;
+  background-attachment:fixed,fixed;
+  color:var(--ink);
+}
+[data-testid="stAppViewContainer"], [data-testid="stMain"] {background:transparent !important;}
+[data-testid="stHeader"] {background:rgba(3,12,28,.44); backdrop-filter:blur(12px);}
+.block-container {
+  padding-top:1.5rem; padding-bottom:3rem; max-width:1500px;
+  background:rgba(5,19,37,.22);
+  border:1px solid rgba(119,203,224,.10);
+  border-radius:24px;
+  box-shadow:0 20px 60px rgba(0,0,0,.16);
+}
+.section-title {color:#F0F7FC !important;}
+.section-sub {color:#BDD0DF !important;}
+.small-note {color:#B6C9D9 !important;}
+@media (max-width:768px) {
+  .block-container {
+    padding-left:1rem; padding-right:1rem;
+    border-radius:0; border-left:0; border-right:0;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  .stApp {background-attachment:scroll,scroll;}
+}
 [data-testid="stSidebar"] {background:#10243D;}
 [data-testid="stSidebar"] * {color:#EAF1FC !important;}
 [data-testid="stSidebar"] [data-testid="stRadio"] label {padding:8px 10px; border-radius:9px;}
