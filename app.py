@@ -352,13 +352,19 @@ div[data-testid="stPlotlyChart"] {padding:5px;}
 hr {border-color:var(--ch-border)!important;}
 .stSpinner>div {border-top-color:var(--ch-purple)!important;}
 [data-testid="stProgress"]>div>div {background:var(--ch-purple)!important;}
-@media(max-width:1199px){.block-container{padding:1.6rem 1.4rem 2.5rem;}}
+@media(max-width:1199px){
+  .block-container{padding:1.6rem 1.4rem 2.5rem;}
+  [data-testid="stHorizontalBlock"]{flex-wrap:wrap!important;gap:1rem!important;}
+  [data-testid="stHorizontalBlock"]>[data-testid="column"]{flex:1 1 calc(50% - .5rem)!important;min-width:calc(50% - .5rem)!important;}
+}
 @media(max-width:767px){
   .block-container{padding:1rem .8rem 2rem;}
   h1{font-size:1.9rem!important;}h2{font-size:1.45rem!important;}
   .hero,.hero-card,.hero-section,.ch-hero{padding:1.2rem!important;box-shadow:4px 4px 0 var(--ch-charcoal)!important;}
   .panel,.prediction-panel,.prediction-result{padding:15px!important;}
   .metric-card,[data-testid="stMetric"]{padding:12px!important;}
+  [data-testid="stHorizontalBlock"]{flex-direction:column!important;gap:.8rem!important;}
+  [data-testid="stHorizontalBlock"]>[data-testid="column"]{flex:1 1 100%!important;width:100%!important;min-width:100%!important;}
   .stButton>button,[data-testid="stFormSubmitButton"]>button,[data-testid="stDownloadButton"]>button{width:100%;min-height:46px;}
   [data-testid="stPlotlyChart"]{max-width:100%;overflow:hidden;}
 }
@@ -421,11 +427,12 @@ st.markdown("""
 }
 </style>
 """, unsafe_allow_html=True)
+if "calihome_dark_mode" not in st.session_state:
+    st.session_state["calihome_dark_mode"] = False
 st.sidebar.toggle(
-    "🌙  Dark mode",
-    value=st.session_state.get("calihome_dark_mode", False),
+    "Appearance · Dark mode",
     key="calihome_dark_mode",
-    help="Switch between CaliHome light and dark appearance."
+    help="Switch the complete CaliHome interface between light and dark themes."
 )
 
 with st.sidebar:
